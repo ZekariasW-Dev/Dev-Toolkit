@@ -100,7 +100,7 @@ This schema is an example shape. Values must come from real detection; `0.0` and
 
 ## Stack registry reference
 
-Use `stack-registry.yaml` for non-authoritative markers and confidence. Detection findings override registry names; repository policy overrides inferred findings.
+Use `stack-registry.yaml` for non-authoritative markers and confidence. A `manifest-or-config:technology` marker means confirm the named technology in that manifest/configuration; it is a hint, not proof of active or production use. Detection findings override registry names; repository policy overrides inferred findings.
 
 ## Validation and stop conditions
 

@@ -1,0 +1,347 @@
+schema_version: "1.0"
+registry_type: toolkit_module
+
+agents:
+  - id: agent.orchestrator
+    path: ".devkit/agents/orchestrator.md"
+    version: "1.0.0"
+    dependencies: []
+    capabilities: [specialist_roles, workflows, quality_gates, tool_permissions]
+    risk: medium
+  - id: agent.product-manager
+    path: ".devkit/agents/product-manager.md"
+    version: "1.0.0"
+    dependencies: []
+    capabilities: [specialist_roles, context_sources]
+    risk: low
+  - id: agent.business-analyst
+    path: ".devkit/agents/business-analyst.md"
+    version: "1.0.0"
+    dependencies: []
+    capabilities: [specialist_roles, context_sources, structured_outputs]
+    risk: low
+  - id: agent.software-architect
+    path: ".devkit/agents/software-architect.md"
+    version: "1.0.0"
+    dependencies: []
+    capabilities: [specialist_roles, context_sources, quality_gates]
+    risk: medium
+  - id: agent.database-architect
+    path: ".devkit/agents/database-architect.md"
+    version: "1.0.0"
+    dependencies: [skill.database-modeling]
+    capabilities: [specialist_roles, security_policy, quality_gates]
+    risk: high
+  - id: agent.api-architect
+    path: ".devkit/agents/api-architect.md"
+    version: "1.0.0"
+    dependencies: [skill.api-design]
+    capabilities: [specialist_roles, security_policy, quality_gates]
+    risk: medium
+  - id: agent.ui-ux-designer
+    path: ".devkit/agents/ui-ux-designer.md"
+    version: "1.0.0"
+    dependencies: [skill.ui-ux-implementation]
+    capabilities: [specialist_roles, context_sources]
+    risk: low
+  - id: agent.frontend-engineer
+    path: ".devkit/agents/frontend-engineer.md"
+    version: "1.0.0"
+    dependencies: [skill.frontend-engineering, skill.automated-testing]
+    capabilities: [specialist_roles, skills, quality_gates, tool_permissions]
+    risk: medium
+  - id: agent.backend-engineer
+    path: ".devkit/agents/backend-engineer.md"
+    version: "1.0.0"
+    dependencies: [skill.backend-engineering, skill.automated-testing]
+    capabilities: [specialist_roles, skills, security_policy, quality_gates, tool_permissions]
+    risk: high
+  - id: agent.mobile-engineer
+    path: ".devkit/agents/mobile-engineer.md"
+    version: "1.0.0"
+    dependencies: [skill.mobile-engineering]
+    capabilities: [specialist_roles, skills, security_policy, quality_gates]
+    risk: high
+  - id: agent.ai-engineer
+    path: ".devkit/agents/ai-engineer.md"
+    version: "1.0.0"
+    dependencies: [skill.ai-feature-development]
+    capabilities: [specialist_roles, skills, security_policy, quality_gates]
+    risk: high
+  - id: agent.security-engineer
+    path: ".devkit/agents/security-engineer.md"
+    version: "1.0.0"
+    dependencies: [skill.security-threat-modeling]
+    capabilities: [specialist_roles, skills, security_policy, tool_permissions]
+    risk: high
+  - id: agent.qa-automation-engineer
+    path: ".devkit/agents/qa-automation-engineer.md"
+    version: "1.0.0"
+    dependencies: [skill.automated-testing]
+    capabilities: [specialist_roles, skills, quality_gates]
+    risk: medium
+  - id: agent.debugging-engineer
+    path: ".devkit/agents/debugging-engineer.md"
+    version: "1.0.0"
+    dependencies: [skill.debugging-repair]
+    capabilities: [specialist_roles, skills, quality_gates]
+    risk: medium
+  - id: agent.code-reviewer
+    path: ".devkit/agents/code-reviewer.md"
+    version: "1.0.0"
+    dependencies: [skill.code-review]
+    capabilities: [specialist_roles, skills, quality_gates, security_policy]
+    risk: medium
+  - id: agent.performance-engineer
+    path: ".devkit/agents/performance-engineer.md"
+    version: "1.0.0"
+    dependencies: [skill.performance-optimization]
+    capabilities: [specialist_roles, skills, quality_gates]
+    risk: medium
+  - id: agent.devops-cloud-engineer
+    path: ".devkit/agents/devops-cloud-engineer.md"
+    version: "1.0.0"
+    dependencies: [skill.ci-cd, skill.deployment]
+    capabilities: [specialist_roles, skills, security_policy, tool_permissions]
+    risk: high
+  - id: agent.release-engineer
+    path: ".devkit/agents/release-engineer.md"
+    version: "1.0.0"
+    dependencies: [skill.production-readiness]
+    capabilities: [specialist_roles, skills, quality_gates, tool_permissions]
+    risk: critical
+  - id: agent.sre-operations-engineer
+    path: ".devkit/agents/sre-operations-engineer.md"
+    version: "1.0.0"
+    dependencies: [skill.maintenance-incident-response]
+    capabilities: [specialist_roles, skills, security_policy, tool_permissions]
+    risk: critical
+
+skills:
+  - id: skill.project-discovery
+    path: ".devkit/skills/project-discovery.md"
+    version: "1.0.0"
+    dependencies: []
+    capabilities: [skills, context_sources]
+    risk: low
+  - id: skill.requirements-engineering
+    path: ".devkit/skills/requirements-engineering.md"
+    version: "1.0.0"
+    dependencies: [skill.project-discovery]
+    capabilities: [skills, structured_outputs]
+    risk: low
+  - id: skill.specification-writing
+    path: ".devkit/skills/specification-writing.md"
+    version: "1.0.0"
+    dependencies: [skill.requirements-engineering]
+    capabilities: [skills, structured_outputs]
+    risk: low
+  - id: skill.architecture-design
+    path: ".devkit/skills/architecture-design.md"
+    version: "1.0.0"
+    dependencies: [skill.project-discovery, skill.requirements-engineering]
+    capabilities: [skills, quality_gates]
+    risk: medium
+  - id: skill.adr-creation
+    path: ".devkit/skills/adr-creation.md"
+    version: "1.0.0"
+    dependencies: [skill.architecture-design]
+    capabilities: [skills, structured_outputs]
+    risk: low
+  - id: skill.database-modeling
+    path: ".devkit/skills/database-modeling.md"
+    version: "1.0.0"
+    dependencies: [skill.project-discovery, skill.requirements-engineering]
+    capabilities: [skills, security_policy, quality_gates]
+    risk: high
+  - id: skill.api-design
+    path: ".devkit/skills/api-design.md"
+    version: "1.0.0"
+    dependencies: [skill.requirements-engineering]
+    capabilities: [skills, security_policy, quality_gates]
+    risk: medium
+  - id: skill.ui-ux-implementation
+    path: ".devkit/skills/ui-ux-implementation.md"
+    version: "1.0.0"
+    dependencies: [skill.requirements-engineering]
+    capabilities: [skills, context_sources]
+    risk: low
+  - id: skill.frontend-engineering
+    path: ".devkit/skills/frontend-engineering.md"
+    version: "1.0.0"
+    dependencies: [skill.project-discovery, skill.ui-ux-implementation]
+    capabilities: [skills, quality_gates, tool_permissions]
+    risk: medium
+  - id: skill.backend-engineering
+    path: ".devkit/skills/backend-engineering.md"
+    version: "1.0.0"
+    dependencies: [skill.project-discovery, skill.api-design]
+    capabilities: [skills, security_policy, quality_gates, tool_permissions]
+    risk: high
+  - id: skill.mobile-engineering
+    path: ".devkit/skills/mobile-engineering.md"
+    version: "1.0.0"
+    dependencies: [skill.project-discovery, skill.ui-ux-implementation]
+    capabilities: [skills, security_policy, quality_gates]
+    risk: high
+  - id: skill.authentication-authorization
+    path: ".devkit/skills/authentication-authorization.md"
+    version: "1.0.0"
+    dependencies: [skill.security-threat-modeling, skill.api-design]
+    capabilities: [skills, security_policy, quality_gates, tool_permissions]
+    risk: high
+  - id: skill.payment-integration
+    path: ".devkit/skills/payment-integration.md"
+    version: "1.0.0"
+    dependencies: [skill.api-design, skill.security-threat-modeling]
+    capabilities: [skills, security_policy, quality_gates, tool_permissions]
+    risk: critical
+  - id: skill.ai-feature-development
+    path: ".devkit/skills/ai-feature-development.md"
+    version: "1.0.0"
+    dependencies: [skill.requirements-engineering, skill.security-threat-modeling]
+    capabilities: [skills, security_policy, quality_gates, tool_permissions]
+    risk: high
+  - id: skill.security-threat-modeling
+    path: ".devkit/skills/security-threat-modeling.md"
+    version: "1.0.0"
+    dependencies: [skill.project-discovery]
+    capabilities: [skills, security_policy, tool_permissions]
+    risk: high
+  - id: skill.automated-testing
+    path: ".devkit/skills/automated-testing.md"
+    version: "1.0.0"
+    dependencies: [skill.project-discovery, skill.requirements-engineering]
+    capabilities: [skills, quality_gates]
+    risk: medium
+  - id: skill.debugging-repair
+    path: ".devkit/skills/debugging-repair.md"
+    version: "1.0.0"
+    dependencies: [skill.automated-testing]
+    capabilities: [skills, quality_gates]
+    risk: medium
+  - id: skill.code-review
+    path: ".devkit/skills/code-review.md"
+    version: "1.0.0"
+    dependencies: [skill.automated-testing]
+    capabilities: [skills, quality_gates, security_policy]
+    risk: medium
+  - id: skill.performance-optimization
+    path: ".devkit/skills/performance-optimization.md"
+    version: "1.0.0"
+    dependencies: [skill.project-discovery, skill.automated-testing]
+    capabilities: [skills, quality_gates]
+    risk: medium
+  - id: skill.ci-cd
+    path: ".devkit/skills/ci-cd.md"
+    version: "1.0.0"
+    dependencies: [skill.automated-testing, skill.security-threat-modeling]
+    capabilities: [skills, security_policy, quality_gates, tool_permissions]
+    risk: high
+  - id: skill.deployment
+    path: ".devkit/skills/deployment.md"
+    version: "1.0.0"
+    dependencies: [skill.production-readiness, skill.security-threat-modeling]
+    capabilities: [skills, security_policy, quality_gates, tool_permissions]
+    risk: critical
+  - id: skill.production-readiness
+    path: ".devkit/skills/production-readiness.md"
+    version: "1.0.0"
+    dependencies: [skill.security-threat-modeling, skill.automated-testing]
+    capabilities: [skills, security_policy, quality_gates, tool_permissions]
+    risk: critical
+  - id: skill.maintenance-incident-response
+    path: ".devkit/skills/maintenance-incident-response.md"
+    version: "1.0.0"
+    dependencies: [skill.production-readiness]
+    capabilities: [skills, security_policy, tool_permissions]
+    risk: critical
+
+workflows:
+  - id: workflow.new-project
+    path: ".devkit/workflows/new-project.md"
+    version: "1.0.0"
+    dependencies: [skill.project-discovery, skill.requirements-engineering, skill.production-readiness]
+    capabilities: [workflows, specialist_roles, skills, quality_gates, tool_permissions]
+    risk: critical
+  - id: workflow.existing-project
+    path: ".devkit/workflows/existing-project.md"
+    version: "1.0.0"
+    dependencies: [skill.project-discovery, skill.architecture-design]
+    capabilities: [workflows, specialist_roles, skills, context_sources]
+    risk: medium
+  - id: workflow.new-feature
+    path: ".devkit/workflows/new-feature.md"
+    version: "1.0.0"
+    dependencies: [skill.requirements-engineering, skill.automated-testing, skill.code-review]
+    capabilities: [workflows, specialist_roles, skills, quality_gates]
+    risk: high
+  - id: workflow.bug-fix
+    path: ".devkit/workflows/bug-fix.md"
+    version: "1.0.0"
+    dependencies: [skill.debugging-repair, skill.automated-testing]
+    capabilities: [workflows, specialist_roles, skills, quality_gates]
+    risk: high
+  - id: workflow.refactoring
+    path: ".devkit/workflows/refactoring.md"
+    version: "1.0.0"
+    dependencies: [skill.automated-testing, skill.code-review]
+    capabilities: [workflows, specialist_roles, skills, quality_gates]
+    risk: medium
+  - id: workflow.architecture-review
+    path: ".devkit/workflows/architecture-review.md"
+    version: "1.0.0"
+    dependencies: [skill.architecture-design, skill.adr-creation]
+    capabilities: [workflows, specialist_roles, skills, structured_outputs]
+    risk: high
+  - id: workflow.security-audit
+    path: ".devkit/workflows/security-audit.md"
+    version: "1.0.0"
+    dependencies: [skill.security-threat-modeling, skill.code-review]
+    capabilities: [workflows, specialist_roles, skills, security_policy, tool_permissions]
+    risk: critical
+  - id: workflow.code-review
+    path: ".devkit/workflows/code-review.md"
+    version: "1.0.0"
+    dependencies: [skill.code-review, skill.automated-testing]
+    capabilities: [workflows, specialist_roles, skills, quality_gates]
+    risk: high
+  - id: workflow.testing
+    path: ".devkit/workflows/testing.md"
+    version: "1.0.0"
+    dependencies: [skill.automated-testing, skill.project-discovery]
+    capabilities: [workflows, specialist_roles, skills, quality_gates]
+    risk: medium
+  - id: workflow.deployment
+    path: ".devkit/workflows/deployment.md"
+    version: "1.0.0"
+    dependencies: [skill.deployment, skill.production-readiness, skill.ci-cd]
+    capabilities: [workflows, specialist_roles, skills, security_policy, quality_gates, tool_permissions]
+    risk: critical
+  - id: workflow.release
+    path: ".devkit/workflows/release.md"
+    version: "1.0.0"
+    dependencies: [skill.production-readiness, skill.code-review, skill.automated-testing]
+    capabilities: [workflows, specialist_roles, skills, quality_gates, tool_permissions]
+    risk: critical
+  - id: workflow.incident-response
+    path: ".devkit/workflows/incident-response.md"
+    version: "1.0.0"
+    dependencies: [skill.maintenance-incident-response, skill.debugging-repair]
+    capabilities: [workflows, specialist_roles, skills, security_policy, tool_permissions]
+    risk: critical
+  - id: workflow.maintenance
+    path: ".devkit/workflows/maintenance.md"
+    version: "1.0.0"
+    dependencies: [skill.project-discovery, skill.automated-testing]
+    capabilities: [workflows, specialist_roles, skills, quality_gates]
+    risk: high
+
+validation_rules:
+  ids_must_be_unique_across_agents_skills_and_workflows: true
+  paths_must_be_repository_relative_and_exist: true
+  dependencies_must_resolve_and_be_acyclic: true
+  unknown_capabilities_are_rejected: true
+  role_definitions_do_not_imply_platform_subagents: true
+  stack_applicability_requires_project_evidence: true
+  production_actions_require_explicit_human_approval: true

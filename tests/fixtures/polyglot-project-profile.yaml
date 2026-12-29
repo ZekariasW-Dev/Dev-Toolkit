@@ -1,0 +1,34 @@
+schema_version: "1.0"
+profile:
+  root: "."
+  owner_confirmed: false
+  findings:
+    - evidence_class: observed
+      category: language
+      name: TypeScript
+      source: ["web/package.json", "web/tsconfig.json"]
+      confidence: 0.95
+      confirmed_by_owner: false
+    - evidence_class: observed
+      category: language
+      name: Python
+      source: ["service/pyproject.toml"]
+      confidence: 0.95
+      confirmed_by_owner: false
+    - evidence_class: observed
+      category: framework
+      name: FastAPI
+      source: ["service/pyproject.toml"]
+      confidence: 0.9
+      confirmed_by_owner: false
+    - evidence_class: inferred
+      category: database
+      name: PostgreSQL
+      source: ["service/pyproject.toml"]
+      confidence: 0.55
+      confirmed_by_owner: false
+  commands:
+    build: null
+    test: null
+    lint: null
+    deploy: null

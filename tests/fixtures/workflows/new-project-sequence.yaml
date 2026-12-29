@@ -1,0 +1,31 @@
+scenario:
+  id: fixture.new-project.lifecycle
+  description: Greenfield service proposal with conditional, owner-approved lifecycle stages.
+  workflow: ".devkit/workflows/new-project.md"
+  expected_order:
+    - Idea
+    - Discovery
+    - Business Requirements
+    - PRD
+    - Clarification
+    - Specification
+    - Domain Model
+    - Architecture
+    - ADRs
+    - Database Design
+    - API Design
+    - UI/UX
+    - Threat Model
+    - Task Breakdown
+    - Implementation
+    - Testing
+    - Security Review
+    - Performance Review
+    - Deployment Planning
+    - Staging
+    - Human-approved Production Release
+    - Monitoring
+  constraints:
+    stack_is_owner_selected: true
+    production_requires_named_human_approval: true
+    not_applicable_stages_require_reason: true

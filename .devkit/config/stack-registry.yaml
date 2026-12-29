@@ -29,6 +29,182 @@ entries:
       - "*.java"
     evidence_class: observed
     status: detection_hint
+  - id: language.csharp
+    category: language
+    markers:
+      - "*.cs"
+      - "*.csproj"
+      - "*.sln"
+    evidence_class: observed
+    status: detection_hint
+  - id: language.php
+    category: language
+    markers:
+      - "composer.json"
+      - "*.php"
+    evidence_class: observed
+    status: detection_hint
+  - id: language.go
+    category: language
+    markers:
+      - "go.mod"
+      - "*.go"
+    evidence_class: observed
+    status: detection_hint
+  - id: language.rust
+    category: language
+    markers:
+      - "Cargo.toml"
+      - "*.rs"
+    evidence_class: observed
+    status: detection_hint
+  - id: language.dart
+    category: language
+    markers:
+      - "pubspec.yaml"
+      - "*.dart"
+    evidence_class: observed
+    status: detection_hint
+  - id: framework.react
+    category: framework
+    markers: ["package.json:react"]
+    evidence_class: observed
+    status: detection_hint
+  - id: framework.nextjs
+    category: framework
+    markers: ["package.json:next"]
+    evidence_class: observed
+    status: detection_hint
+  - id: framework.vue
+    category: framework
+    markers: ["package.json:vue"]
+    evidence_class: observed
+    status: detection_hint
+  - id: framework.angular
+    category: framework
+    markers: ["package.json:@angular/core"]
+    evidence_class: observed
+    status: detection_hint
+  - id: framework.svelte
+    category: framework
+    markers: ["package.json:svelte"]
+    evidence_class: observed
+    status: detection_hint
+  - id: framework.nestjs
+    category: framework
+    markers: ["package.json:@nestjs/core"]
+    evidence_class: observed
+    status: detection_hint
+  - id: framework.express
+    category: framework
+    markers: ["package.json:express"]
+    evidence_class: observed
+    status: detection_hint
+  - id: framework.hono
+    category: framework
+    markers: ["package.json:hono"]
+    evidence_class: observed
+    status: detection_hint
+  - id: framework.django
+    category: framework
+    markers: ["pyproject.toml:django", "requirements*.txt:django"]
+    evidence_class: observed
+    status: detection_hint
+  - id: framework.flask
+    category: framework
+    markers: ["pyproject.toml:flask", "requirements*.txt:flask"]
+    evidence_class: observed
+    status: detection_hint
+  - id: framework.fastapi
+    category: framework
+    markers: ["pyproject.toml:fastapi", "requirements*.txt:fastapi"]
+    evidence_class: observed
+    status: detection_hint
+  - id: framework.spring-boot
+    category: framework
+    markers: ["pom.xml:spring-boot", "build.gradle:spring-boot"]
+    evidence_class: observed
+    status: detection_hint
+  - id: framework.aspnet
+    category: framework
+    markers: ["*.csproj:Microsoft.AspNetCore"]
+    evidence_class: observed
+    status: detection_hint
+  - id: framework.laravel
+    category: framework
+    markers: ["composer.json:laravel/framework"]
+    evidence_class: observed
+    status: detection_hint
+  - id: framework.react-native
+    category: framework
+    markers: ["package.json:react-native"]
+    evidence_class: observed
+    status: detection_hint
+  - id: framework.flutter
+    category: framework
+    markers: ["pubspec.yaml:flutter"]
+    evidence_class: observed
+    status: detection_hint
+  - id: database.postgresql
+    category: database
+    markers: ["manifest:postgresql-driver", "config:postgres"]
+    evidence_class: inferred
+    status: detection_hint
+  - id: database.mysql
+    category: database
+    markers: ["manifest:mysql-driver", "config:mysql"]
+    evidence_class: inferred
+    status: detection_hint
+  - id: database.mongodb
+    category: database
+    markers: ["manifest:mongodb-driver", "config:mongodb"]
+    evidence_class: inferred
+    status: detection_hint
+  - id: database.sql-server
+    category: database
+    markers: ["manifest:sql-server-driver", "config:sqlserver"]
+    evidence_class: inferred
+    status: detection_hint
+  - id: messaging.redis
+    category: messaging
+    markers: ["manifest:redis-client", "config:redis"]
+    evidence_class: inferred
+    status: detection_hint
+  - id: messaging.rabbitmq
+    category: messaging
+    markers: ["manifest:rabbitmq-client", "config:rabbitmq"]
+    evidence_class: inferred
+    status: detection_hint
+  - id: messaging.kafka
+    category: messaging
+    markers: ["manifest:kafka-client", "config:kafka"]
+    evidence_class: inferred
+    status: detection_hint
+  - id: platform.docker
+    category: container_system
+    markers: ["Dockerfile*", "compose*.yaml", "docker-compose*.yml"]
+    evidence_class: observed
+    status: detection_hint
+  - id: platform.kubernetes
+    category: deployment_system
+    markers: ["k8s/**", "kubernetes/**", "helm/**"]
+    evidence_class: observed
+    status: detection_hint
+  - id: platform.aws
+    category: deployment_system
+    markers: ["terraform:aws", "config:aws"]
+    evidence_class: inferred
+    status: detection_hint
+  - id: platform.azure
+    category: deployment_system
+    markers: ["terraform:azurerm", "config:azure"]
+    evidence_class: inferred
+    status: detection_hint
+  - id: platform.gcp
+    category: deployment_system
+    markers: ["terraform:google", "config:gcp"]
+    evidence_class: inferred
+    status: detection_hint
   - id: package-manager.javascript
     category: package_manager
     markers:
@@ -46,6 +222,51 @@ entries:
       - "poetry.lock"
       - "pdm.lock"
       - "uv.lock"
+    evidence_class: observed
+    status: detection_hint
+  - id: package-manager.java
+    category: package_manager
+    markers:
+      - "pom.xml"
+      - "build.gradle"
+      - "build.gradle.kts"
+      - "gradle.lockfile"
+    evidence_class: observed
+    status: detection_hint
+  - id: package-manager.dotnet
+    category: package_manager
+    markers:
+      - "*.csproj"
+      - "packages.lock.json"
+      - "Directory.Packages.props"
+    evidence_class: observed
+    status: detection_hint
+  - id: package-manager.php
+    category: package_manager
+    markers:
+      - "composer.json"
+      - "composer.lock"
+    evidence_class: observed
+    status: detection_hint
+  - id: package-manager.go
+    category: package_manager
+    markers:
+      - "go.mod"
+      - "go.sum"
+    evidence_class: observed
+    status: detection_hint
+  - id: package-manager.rust
+    category: package_manager
+    markers:
+      - "Cargo.toml"
+      - "Cargo.lock"
+    evidence_class: observed
+    status: detection_hint
+  - id: package-manager.dart
+    category: package_manager
+    markers:
+      - "pubspec.yaml"
+      - "pubspec.lock"
     evidence_class: observed
     status: detection_hint
   - id: database.relational-generic
@@ -79,6 +300,8 @@ entries:
 
 validation_rules:
   markers_are_hints_not_requirements: true
+  dependency_marker_syntax: "manifest-or-config:technology"
+  provider_or_database_requires_deployment_evidence: true
   no_marker_may_select_a_stack_without_owner_confirmation: true
   findings_require_source_and_evidence_class: true
   credentials_must_not_be_read_into_memory: true

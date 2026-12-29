@@ -3,7 +3,7 @@ schema_version: "1.0"
 toolkit:
   id: dev-toolkit-v10
   version: "0.2.0"
-  status: core-phase
+  status: phase-6-complete
   agent_independent: true
   stack_independent: true
 
@@ -22,6 +22,13 @@ references:
     stack_registry: ".devkit/config/stack-registry.yaml"
     permissions: ".devkit/config/permissions.yaml"
     quality_gates: ".devkit/config/quality-gates.yaml"
+    module_registry: ".devkit/config/module-registry.yaml"
+  modules:
+    agents: ".devkit/agents/README.md"
+    skills: ".devkit/skills/README.md"
+    workflows: ".devkit/workflows/README.md"
+  templates:
+    workflow_final_report: ".devkit/templates/workflow-final-report.md"
   memory:
     project_context: ".devkit/memory/project-context.md"
     decisions: ".devkit/memory/decisions.md"
@@ -34,6 +41,9 @@ references:
 execution:
   default_mode: sequential
   parallel_enabled: true
+  one_orchestrator_per_task: true
+  one_integrator_per_parallel_batch: true
+  sequential_fallback_when_delegation_unavailable: true
   stop_on:
     - missing_approval
     - conflicting_context

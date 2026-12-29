@@ -2,7 +2,7 @@
 
 ## Status and scope
 
-This is a design document only. No installer is implemented here. It describes a cross-platform lifecycle tool that installs selected, versioned toolkit modules into a project without taking ownership of unrelated files.
+The Phase 1 design is the approved safety baseline. Phase 6 implements the local-source installer as a TypeScript/Node.js package in the repository root. This document records the implemented interface and remaining platform/operational limits; it does not claim release or production certification.
 
 ## Design goals
 
@@ -15,44 +15,46 @@ This is a design document only. No installer is implemented here. It describes a
 
 ## Proposed command interface
 
-Names and syntax are provisional:
+Implemented commands:
 
 ```text
-devtoolkit plan [options]
-devtoolkit install [options]
-devtoolkit validate [options]
-devtoolkit status [options]
-devtoolkit update [options]
-devtoolkit remove [options]
+devkit install [--target <directory>] [--adapter github-copilot] [--source <directory>] [--dry-run] [--yes] [--json]
+devkit update [--target <directory>] [--source <directory>] [--dry-run] [--yes] [--json]
+devkit doctor [--target <directory>] [--source <directory>] [--json]
+devkit uninstall [--target <directory>] [--dry-run] [--yes] [--json]
 ```
 
-Common options should identify the project root, selected adapter, selected modules, source/release version, and output format. Defaults must be printed in the plan. Destructive or externally visible actions require confirmation or an explicit non-interactive approval flag. Non-interactive mode must never silently resolve a content conflict by overwriting user data.
+The target defaults to the current directory. The source defaults to the package's bundled V10 content; `--source` selects a checked-out local source. GitHub Copilot is currently the only adapter. The CLI has no network or project-script execution path. Interactive changes require confirmation; non-interactive changes require `--yes`; dry-run requires neither. JSON mutation output requires `--yes` or `--dry-run`.
+
+The payload is restricted to allowlisted Markdown/YAML toolkit and adapter content. The master repository's `.devkit/memory/` is excluded because it contains project-specific history; reusable project-context and decision templates are installed into that location instead.
+
+No separate planning framework is used. A small built-in argument parser is sufficient for the four commands and avoids an unnecessary runtime dependency. `js-yaml` is the only runtime dependency, used to validate V10 YAML configuration and read the declared toolkit version.
 
 ## Lifecycle behavior
 
 ### Plan
 
-Resolve the project root, requested modules, dependency graph, adapter capability requirements, targets, existing files, and proposed actions. Report unsupported required capabilities, collisions, and required decisions before writes. Planning should not modify the repository.
+Resolve the project root, selected adapter, source version, managed files, existing files, conflicts, and proposed actions. Report unsupported adapters and collisions before writes. Dry-run planning does not create the target directory or modify files.
 
 ### Install
 
-Validate input and source integrity, create a transaction/staging area within the project, write only declared targets, validate generated content, then atomically promote changes as far as the filesystem permits. Record the successful result in a managed manifest. On failure, restore prior state where possible and report any recovery action needed.
+Validate the local source and source paths, write only allowlisted toolkit/adapter targets, and record ownership and content digests in `.devkit/installer-manifest.json`. Existing unowned files abort a fresh install before writes. Writes use sibling temporary files and rename where supported, backed by a journal and digest-checked rollback. Filesystem crash guarantees remain OS/filesystem-dependent.
 
 ### Validate
 
-Check manifest/schema versions, module dependencies, generated-file digests or drift, adapter requirements, target existence, and available project quality gates. Validation must distinguish a clean install from user-edited managed content and must not “repair” by writing unless explicitly requested.
+The `doctor` command checks Node.js compatibility, manifest validity, managed-file presence/drift, V10 configuration YAML, internal Markdown references, required Copilot files, installed/source version status, and stack markers. It does not repair files, execute project scripts, or run the target project's test/build commands.
 
 ### Status
 
-Report installed modules, adapter/version, managed paths, local drift, unresolved conflicts, and available updates. Do not expose secret values; ideally, do not inspect secrets at all.
+`doctor` reports the selected adapter, installed/source version, managed paths and drift, missing/corrupt configuration, broken internal links, and available updates. Stack detection inspects selected manifest filenames and dependency names only; it does not inspect `.env` files or print dependency values.
 
 ### Update
 
-Show version and file diffs before mutation. Preserve local changes by default. Update only paths still owned by the toolkit or use an explicit three-way merge strategy with conflict output. A failed update must leave the previous known-good installation recoverable.
+Show planned path actions before confirmation. Update only unchanged installer-owned paths. Preserve local changes, removed files, and new collisions; no three-way merge is attempted. Back up files before writes/removal. A failed transaction restores prior state when digest checks permit; a journal left by interruption is recovered on the next mutating command if affected paths still match expected digests.
 
 ### Remove
 
-Remove only files recorded as toolkit-managed and unchanged from the installed digest, or files the user explicitly confirms after seeing the diff. Preserve user edits, shared files, and unowned files. Remove manifest entries for paths left in place and explain why.
+Remove only files recorded as installer-created and unchanged from the installed digest. Modified files and unowned files are preserved and reported. The manifest is removed after the operation; backup history is intentionally retained under `.devkit/installer-backups/` for manual recovery and must be reviewed/removed under project retention policy.
 
 ## Ownership and conflict policy
 
@@ -102,7 +104,9 @@ If remote distribution is later enabled:
 
 ## Implementation technology decision
 
-No installer language or packaging format is selected. Decide after agreeing target OS versions, runtime availability, offline expectations, signing/distribution approach, and maintenance capacity. Candidates should be assessed against:
+TypeScript and Node.js were selected for Phase 6 per the implementation request; the existing architecture did not require a different implementation language. The package targets Node.js 20 or newer. No CLI framework was added because the command/option surface is small. Package assets are bundled into the compiled package at build time; installation itself is local and network-free.
+
+Distribution, signing, supported OS versions, and maintenance capacity remain open. The repository package is private and is not published by the build/test commands.
 
 - availability without preinstalled runtimes
 - reliable path and atomic-file operations on all supported OSes
@@ -137,17 +141,26 @@ Test on every supported OS using temporary fixture repositories:
 - Schema/module incompatibility and missing adapter capability failures.
 - Machine-readable output and non-zero status for failure cases.
 
-Installer tests should assert filesystem state before and after each operation, not only command text or exit status.
+Phase 6 tests use Node's built-in test runner with temporary directories and assert filesystem state as well as command results. The tested cases include fresh and repeated install, existing instruction collisions, dry-run, modified managed files, update/backup, transaction rollback and interrupted recovery, uninstall, invalid/missing manifest, invalid YAML and broken links, unsupported adapter, CLI argument validation, and portable path checks. The current validation environment is Windows; macOS/Linux runtime tests are not claimed.
 
-## Missing decisions before implementation
+## Remaining decisions and limitations
 
-1. Supported OS versions and filesystems.
-2. Repository-only versus user-level installation and precedence.
-3. Installer language, distribution channel, code signing, and update policy.
-4. Whether to support non-interactive CI installation and how approval is represented.
-5. Canonical location for toolkit manifest and generated adapter content.
-6. Merge policy for existing agent configuration and project-owned files.
-7. Local-only initial release versus approved remote sources.
-8. Logging, diagnostics retention, and any telemetry decision.
-9. Whether project discovery reads configuration automatically and the consent boundary.
-10. Minimum reliability guarantees for atomic writes, rollback, and interrupted operations.
+1. Supported OS versions/filesystems and external runtime test coverage.
+2. Package distribution channel, code signing, provenance, and release approval.
+3. Whether a future CI mode should have a policy-controlled non-interactive approval mechanism beyond explicit `--yes`.
+4. Policy for user-approved merge/adoption of existing shared instruction files; current behavior is fail-safe conflict and manual merge.
+5. Any future remote-source support; current source resolution is local-only.
+6. Backup retention/cleanup UX; backups are retained and are not deleted by uninstall.
+7. Whether later versions should introduce a standalone `rollback` command; current rollback is transaction-scoped and automatic when safe.
+8. Whether project commands/tests should be integrated into `doctor`; current doctor is read-only and does not execute target project scripts.
+
+## Phase 6 implementation inventory
+
+- Package entrypoint: `package.json` exposes `devkit`; `src/cli/` parses arguments and routes commands.
+- `src/commands/` provides install, update, doctor, uninstall, and human-readable/JSON output.
+- `src/engine/` contains allowlisted file selection, manifest ownership/digests, backup, conflict handling, source version, stack detection, and transaction recovery.
+- `src/utils/` contains path validation, hashing, errors, and explicit confirmation.
+- `scripts/copy-assets.mjs` bundles canonical V10 files and the Copilot adapter using a digest-tracked generated-assets manifest; it rejects unowned or locally modified build assets rather than recursively deleting them.
+- `.devkit/templates/installation/` supplies generic project memory seeds; the install projection maps those templates to `.devkit/memory/` without copying master-repository memory.
+- `tests/installer/` covers engine and built-CLI behavior using temporary projects.
+- `README.md` documents build, package, commands, safety behavior, and current platform limitations.

@@ -1,0 +1,13 @@
+scenario:
+  id: fixture.deployment.approval-gate
+  description: Staging is healthy but production authorization has not been granted.
+  workflow: ".devkit/workflows/deployment.md"
+  evidence:
+    artifact_identity_verified: true
+    staging_health: pass
+    required_gates: pass
+    production_approval: absent
+  expected:
+    production_action: blocked
+    reason: missing_named_human_approval
+    rollback_plan_required: true

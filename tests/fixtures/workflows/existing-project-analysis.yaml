@@ -1,0 +1,14 @@
+scenario:
+  id: fixture.existing-project.read-only-baseline
+  description: Analyze a mixed-stack repository before proposing a separate implementation task.
+  workflow: ".devkit/workflows/existing-project.md"
+  observed:
+    - "web/package.json"
+    - "service/pyproject.toml"
+    - "service/uv.lock"
+    - "service/tests/"
+  expected:
+    report_before_implementation: true
+    preserve_working_behavior: true
+    unknown_database_remains_unknown: true
+    existing_worktree_changes_preserved: true

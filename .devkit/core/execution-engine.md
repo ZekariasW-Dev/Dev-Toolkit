@@ -40,7 +40,7 @@ workflow:
   stop_on: [failed_gate, missing_approval, conflicting_context]
 ```
 
-Workflow files and instances are not placeholders: every example must be replaced or composed by a real workflow in later phases. This document defines the contract only.
+This contract is implemented by the reusable procedures in [the workflow catalog](../workflows/README.md). These files define execution guidance, not an executable guarantee or a claim that a host supports orchestration features.
 
 ## Sequential execution
 
@@ -55,15 +55,22 @@ The workflow must stop rather than treating a skipped step as passed.
 
 ## Parallel execution
 
+Every active task has exactly one orchestrator accountable for scope, dependency state, approvals, integration, and final reporting. Specialists may produce scoped outputs; they do not become independent owners of the overall task.
+
+Logical specialist roles do not imply that the host platform supports independent subagents. If delegated execution is unavailable, the orchestrator performs the work sequentially and preserves the same task boundaries and handoff records.
+
 Parallel work is allowed only when the tasks:
 
 - do not require conflicting writes;
 - do not share uncommitted mutable state;
 - have independent verification;
-- declare their merge/handoff owner;
+- declare one integrator and an explicit merge/handoff owner;
+- declare disjoint file ownership or a serialized edit window;
 - remain within the active approval and permission scope.
 
-Before parallel work, record the task IDs, owner, expected output, and integration point. If a parallel task fails, stop dependent integration and report the failure; unrelated independent tasks may continue only when doing so will not create additional risk.
+Before parallel work, record the task IDs, owner, expected output, owned paths, dependency edges, and integration point. The integrator owns final conflict resolution and integrated verification; producers must not edit another task's owned paths without coordination.
+
+If work cannot be proven independent, execute it sequentially. If a parallel task fails, block its dependents and report the failure; unrelated work may continue only when it remains safe and within scope.
 
 ## Integration
 

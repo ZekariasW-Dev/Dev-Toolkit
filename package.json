@@ -1,0 +1,36 @@
+{
+  "name": "dev-toolkit-v10",
+  "version": "0.2.0",
+  "description": "Cross-platform CLI for safely installing and managing Dev Toolkit V10",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "bin": {
+    "devkit": "dist/cli/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist/cli/**",
+    "dist/commands/**",
+    "dist/engine/**",
+    "dist/utils/**",
+    "dist/assets/.devkit/**",
+    "dist/assets/.github/**",
+    "dist/assets/docs/adapters/**",
+    "dist/assets/AGENTS.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-assets.mjs",
+    "test": "npm run build && node scripts/run-tests.mjs",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "typescript": "^5.8.3"
+  }
+}

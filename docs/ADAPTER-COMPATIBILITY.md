@@ -2,7 +2,7 @@
 
 ## Purpose and status
 
-This document defines a capability-based compatibility model for agent integrations. It is an architecture proposal, not a claim that any listed product/version has been tested. Compatibility must be verified against current vendor documentation and installed product versions during implementation.
+This document defines a capability-based compatibility model for agent integrations. The GitHub Copilot file-format mapping was checked against official VS Code documentation on 2026-12-29, but no installed product/version was runtime-tested; its registry status remains unverified. Other listed products remain planning targets. Compatibility must be verified against current vendor documentation and installed product versions before runtime support is claimed.
 
 ## Compatibility model
 
@@ -49,7 +49,7 @@ All entries below are **unverified planning targets**. Product feature names, co
 
 | Adapter target | Initial posture | Main compatibility questions to validate |
 |---|---|---|
-| GitHub Copilot | First adapter; unverified until tested | Distinguish IDE, CLI, and hosted surfaces; determine supported instruction/skill/agent/workflow mechanisms and version constraints |
+| GitHub Copilot in VS Code | File formats documentation-reviewed; runtime unverified | Validate a supported VS Code/Copilot version and harness; confirm runtime discovery, precedence, skill/agent selection, and actual tool behavior. Prompt files are Local-only and scheduled for removal by February 2027 |
 | Claude Code | Future, unverified | CLI configuration, project-local instruction and skill mechanisms, hooks/tool permission behavior, and team policy distribution |
 | Kiro | Future, unverified | IDE/workspace steering, spec/workflow features, agent/action configuration, and availability by edition |
 | Codex | Future, unverified | CLI/app surfaces, repository guidance, skills, approval/sandbox controls, and configuration precedence |
@@ -100,6 +100,7 @@ Tests should separate static output validation from actual product integration t
 - Product updates may change discovery rules, precedence, or security behavior without a core toolkit change.
 - A cross-platform installer cannot guarantee identical runtime behavior inside each agent host.
 - Without a validated version matrix, adapters are unverified, even if generated files look plausible.
+- The Copilot adapter's `.github/prompts/*.prompt.md` files target the VS Code Local harness only; they are not Copilot Agent Mode slash commands and should not be a durable dependency.
 
 ## Release status template
 

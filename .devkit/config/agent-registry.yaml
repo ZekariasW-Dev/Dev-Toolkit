@@ -1,7 +1,26 @@
 schema_version: "1.0"
 registry_type: agent
 
-entries: []
+entries:
+  - id: github-copilot-vscode
+    status: unverified
+    source: "Official VS Code customization references reviewed 2026-12-29; runtime integration not tested"
+    evidence_class: documentation
+    capabilities:
+      instructions: native
+      skills: native
+      workflows: projected
+      specialist_roles: projected
+      tool_permissions: projected
+      quality_gates: manual
+      security_policy: projected
+      structured_outputs: manual
+      local_commands: manual
+    known_limitations:
+      - "Prompt files are Local-harness only and are not Copilot Agent Mode slash commands."
+      - "Custom agents are explicitly selected; independent subagent invocation is not assumed."
+      - "Instructions are advisory and do not enforce security or approval policy."
+      - "No VS Code/Copilot runtime version has been integration-tested."
 
 capabilities:
   - id: instructions

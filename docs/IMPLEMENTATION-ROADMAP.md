@@ -2,74 +2,99 @@
 
 ## Status
 
-This is a proposed, approval-gated roadmap. Only Phase 1 repository inspection and architecture planning is in scope now. No toolkit runtime, installer, adapters, or modules are implemented by this document. Do not begin Phase 2 until the user approves the Phase 1 deliverables.
+This is the approval-gated roadmap. Phases 1–6 are implemented and repository-validated. The Copilot adapter's runtime compatibility remains unverified; the Phase 6 installer has only been executed/tested on Windows and is not production-certified. Phase 7 must wait for human approval.
 
 ## Delivery principles
 
 - Establish contracts and safety boundaries before accumulating content.
-- Prove one end-to-end path with Copilot before scaling adapters or module count.
+- Establish the first documented adapter mapping with Copilot before scaling adapters or module count; distinguish documentation review from runtime integration evidence.
 - Keep the canonical core agent- and stack-agnostic; treat adapters as projections.
 - Test install/update/remove behavior in disposable fixtures on every supported OS.
 - Require evidence-backed dispositions for prior-version concepts; do not guess at missing legacy behavior.
 - Ship narrow, validated increments rather than a large untested toolkit bundle.
+- Treat specialist roles as logical roles; use sequential execution when host delegation is unavailable.
+- Generate workflow artifacts only when relevant, using project conventions and explicit human approval for consequential actions.
 
 ## Phases and exit gates
 
-### Phase 1 — Repository inspection and architecture planning (current)
+### Phase 1 — Repository inspection and architecture planning (complete)
 
 **Scope:** inspect the repository; document architecture, roadmap, adapter compatibility, and installer design.
 
 **Evidence:** repository has no commits or tracked files. Prior V1–V10 materials are unavailable.
 
-**Exit gate:** four documents reviewed and approved; owner acknowledges evidence gaps and confirms Phase 2 scope.
+**Exit gate:** four documents reviewed and approved; owner acknowledges evidence gaps and confirms Phase 2 scope. Met.
 
-### Phase 2 — Requirements and legacy discovery
-
-**Deliverables:**
-- Source-backed V1–V10 inventory with provenance and owner for each useful capability.
-- Decisions for open questions in the master architecture.
-- Acceptance criteria, threat model, supported OS/agent version matrix, and release/support policy.
-- Prioritized first release boundary and explicitly deferred features.
-
-**Exit gate:** legacy concepts have reviewed dispositions; unresolved risks have owners and accepted mitigations; requirements are testable.
-
-### Phase 3 — Core contracts and repository foundation
+### Phase 2 — Universal core engine (complete)
 
 **Deliverables:**
-- Canonical module, project-profile, capability, policy, and managed-file schemas.
-- Versioning and compatibility rules, validation commands, contribution/review policy, and fixture layout.
-- Minimal security governance model and provenance requirements.
+- Agent- and stack-independent operating principles, lifecycle execution, project detection, context/task management, approval governance, and evidence management.
+- Portable YAML configuration, project memory, and explicit schema conventions.
 
-**Exit gate:** schemas validate representative modules; contract tests reject invalid dependencies, unknown required capabilities, and policy weakening.
+**Exit gate:** core contracts and configuration exist with approval boundaries and validation rules. Met for the requested Phase 2 scope.
 
-### Phase 4 — Installer vertical slice
+**Open dependency:** V1–V10 source material remains unavailable; no legacy behavior is claimed as preserved.
+
+### Phase 3 — Specialist agents and reusable skills (complete)
 
 **Deliverables:**
-- Cross-platform preview/install/status/validate/update/remove flow for a local toolkit source.
-- Explicit managed-file ownership, conflict handling, transaction/rollback behavior, and machine-readable result output.
-- Disposable-project tests for supported OS/path cases.
+- Nineteen platform-neutral logical specialist roles with bounded inputs, procedures, outputs, validation, safety boundaries, approvals, and handoffs.
+- Twenty-three stack-aware skills that select procedures from observed project context, with examples and evaluation cases.
+- Explicit orchestration ownership, safe parallelism, integration, and sequential fallback rules.
+- Module registry and tests/fixtures validating role/skill completeness, references, portability, and policy consistency.
 
-**Exit gate:** idempotency, interruption recovery, preservation of unmanaged edits, and safe removal are verified before public distribution.
+**Exit gate:** all requested role and skill definitions pass repository-local contract checks; unsupported platform delegation and absent stack evidence do not imply support or mandate.
+
+**Result:** 19 logical specialist roles and 23 reusable skills are registered, documented, and covered by the Phase 3 test suite. Contract tests and YAML/link/reference checks pass.
+
+**Open dependency:** V1–V10 source material remains unavailable; no legacy behavior is claimed as preserved.
+
+### Phase 4 — Complete software engineering workflows (complete)
+
+**Deliverables:**
+- Thirteen reusable lifecycle workflows covering greenfield and existing projects, features, defects, refactoring, architecture/security/code review, testing, deployment, release, incidents, and maintenance.
+- References to existing logical roles and skills, shared report template, conditional project-aware commands, approval gates, failure/recovery, and completion contracts.
+- Realistic fixtures and workflow contract tests.
+
+**Exit gate:** all requested workflows have required sections; role/skill/template/gate references resolve; stack selection is evidence-based; production is human-gated; sequential fallback is explicit. Met for the requested Phase 4 scope.
+
+**Result:** 13 workflow definitions, one shared final-report template, three scenario fixtures, and workflow tests added. Workflow validation and the combined catalog test suite pass.
+
+**Open dependency:** V1–V10 source material remains unavailable; no legacy behavior is claimed as preserved.
 
 ### Phase 5 — GitHub Copilot first adapter
 
 **Deliverables:**
-- Capability mapping and versioned adapter contract.
-- Small, reviewed projection of canonical instructions, skills/workflows, specialist roles, and quality/security controls to Copilot-supported mechanisms.
-- Compatibility fixtures and clear unsupported-feature diagnostics.
+- Copilot workspace instructions and conditional instructions using documented VS Code formats.
+- User-selectable custom agent profiles, portable skill entrypoints, and Local-harness prompt files that refer to canonical V10 modules.
+- Root shared `AGENTS.md`, adapter usage/limitations documentation, compatibility registry evidence, and static adapter conformance tests.
 
-**Exit gate:** supported Copilot version(s) pass adapter conformance tests; generated output is reviewable and does not claim unsupported behavior.
+**Exit gate:** file formats, frontmatter, internal references, workflow/skill targets, conditional patterns, and safety claims pass static checks. Official documentation was reviewed on 2026-12-29. No Copilot runtime version is integration-tested; the adapter remains unverified for runtime compatibility. Prompts are Local-only and not Copilot Agent Mode slash commands.
 
-### Phase 6 — Minimum reusable toolkit release
+**Result:** requested Copilot instructions, conditional instructions, custom agent profiles, skill entrypoints, Local prompt files, shared `AGENTS.md`, adapter documentation, registry mapping, and conformance tests are present. All 27 repository tests pass; runtime behavior remains untested and no support claim is made.
+
+### Phase 6 — Reusable installer CLI
+
+**Deliverables:**
+- Private TypeScript/Node.js package (`devkit`) with `install`, `update`, `doctor`, and `uninstall`, local bundled/source assets, interactive/non-interactive confirmation, dry-run, and JSON output.
+- SHA-256 ownership manifest, path/symlink safeguards, conflict detection, retained backups, transaction journal, and digest-checked rollback/recovery.
+- GitHub Copilot adapter selection, read-only stack markers, manifest/config/reference/adapter/version diagnostics, and temporary-project integration tests.
+- Package README, build configuration, test scripts, and updated installer design.
+
+**Exit gate:** tested lifecycle behaviors preserve unowned/customized files, rollback/recovery is digest-gated, validation commands pass, and limitations/distribution risks are documented. Met for the requested Phase 6 implementation scope on Windows only; macOS/Linux runtime behavior and public release remain unverified.
+
+**Result:** `npm test` passes the installer build and 18 isolated Node.js tests, including built CLI install/update/doctor/uninstall against temporary projects. The existing Python suite passes 27 tests. `npm pack --dry-run --json` succeeds and lists 149 package entries. No production-readiness or cross-OS certification claim is made. Package installation was completed from locally cached dependencies after the configured npm registry returned HTTP 403 for one optional type package; no additional runtime dependency was added for that type.
+
+### Phase 7 — Minimum reusable toolkit release
 
 **Deliverables:**
 - A small set of validated, stack-neutral lifecycle workflows and modules.
 - Project-profile onboarding and commands/checks supplied by the target repository.
-- Security governance and quality-gate defaults, documentation, release packaging, and upgrade guidance.
+- Security governance and quality-gate defaults, release packaging, and upgrade guidance.
 
-**Exit gate:** clean install, upgrade, removal, and example-project validation pass; maintainers can trace each behavior to a contract and owner.
+**Exit gate:** clean install/update/removal and project validation pass; maintainers can trace behavior to a contract and owner.
 
-### Phase 7 — Additional adapters
+### Phase 8 — Additional adapters
 
 **Candidates:** Claude Code, Kiro, Codex, Cursor, Windsurf, Roo Code, Cline, and OpenCode.
 
@@ -77,7 +102,7 @@ Add one adapter at a time after a product-specific capability and version review
 
 **Exit gate per adapter:** documented supported versions and capabilities, fixtures, compatibility limitations, and maintained validation process.
 
-### Phase 8 — Operational maturity
+### Phase 9 — Operational maturity
 
 **Potential deliverables:** signed/reproducible releases, controlled remote module registry, migration tooling, deprecation policy, release automation, support matrix automation, and opt-in integrations.
 
@@ -88,11 +113,13 @@ Add one adapter at a time after a product-specific capability and version review
 | Workstream | Depends on | Completion evidence |
 |---|---|---|
 | Legacy inventory and provenance | Phase 2 sources and owners | Reviewed mapping with disposition and rationale |
-| Core schema and module contracts | Phase 2 requirements | Schema fixtures and negative contract tests |
+| Core schema and module contracts | Phase 2 universal core | Schema fixtures and negative contract tests |
+| Specialist roles and skills | Phase 2 core contracts | Catalog completeness, reference, stack-neutrality, and policy tests |
+| Lifecycle workflows | Phase 2 core and Phase 3 modules | Workflow section, dependency, safety, and scenario tests |
 | Security governance | Threat model and policy owners | Controls, approval matrix, exception tests |
-| Installer | Managed-file contract, OS support decision | Cross-platform lifecycle test results |
-| Copilot adapter | Capability registry and product-version target | Adapter conformance report |
-| Module catalog | Core contracts and verified legacy inventory | Independently validated, versioned modules |
+| Copilot adapter | Capability registry and official format research | Static adapter conformance report; runtime status explicitly unverified |
+| Installer | Managed-file contract, OS support decision | Windows lifecycle evidence complete; macOS/Linux runs and release approvals remain |
+| Module catalog | Core contracts; legacy sources for claims of preservation | Independently validated, versioned modules with provenance |
 | Future adapters | Stable core, product-specific research | Per-agent compatibility declaration and tests |
 
 No workstream should require a named programming stack in consuming projects. The installer implementation itself may use a chosen implementation language; that decision is separate from the toolkit's stack-agnostic contract.
@@ -114,13 +141,13 @@ No workstream should require a named programming stack in consuming projects. Th
 - **Scope growth:** module catalog breadth and future adapters must not delay a safe working vertical slice.
 - **Maintenance load:** every claimed adapter/version combination implies ongoing compatibility testing.
 
-## Phase 2 approval checklist
+## Phase 6 completion and Phase 7 approval
 
-- [ ] Approve the four Phase 1 documents as direction, or identify required revisions.
-- [ ] Provide V1–V10 materials or name an owner/source of record.
-- [ ] Confirm target operating systems, install scopes, offline expectations, and runtime constraints.
-- [ ] Confirm first-release Copilot product/version target and initial capability scope.
-- [ ] Assign owners for security policy, release decisions, and adapter support.
-- [ ] Authorize Phase 2 requirements and legacy discovery only.
+- [ ] Review and approve the Phase 5 Copilot adapter scope, documentation, limitations, and validation results.
+- [ ] Review the installer conflict, backup, rollback, and retained-backup behavior.
+- [ ] Confirm Node.js minimum, supported operating systems, package distribution, and signing/provenance approach.
+- [ ] Run installer tests on supported macOS and Linux versions before claiming cross-platform certification.
+- [ ] Provide V1–V10 materials or confirm legacy concepts remain deferred pending provenance.
+- [ ] Authorize Phase 7 minimum reusable toolkit release scope.
 
-Until approval is given, implementation work remains stopped at Phase 1.
+Until approval is given, implementation work remains stopped after the Phase 6 exit gate.
