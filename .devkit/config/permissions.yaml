@@ -1,0 +1,59 @@
+schema_version: "1.0"
+
+defaults:
+  repository_write: require_review
+  network_access: deny
+  secret_access: deny
+  production_access: deny
+  destructive_action: deny
+  database_write: require_approval
+
+action_rules:
+  - id: repository.read
+    permission: allow
+    scope: selected_repository
+  - id: repository.write
+    permission: require_review
+    scope: selected_repository
+  - id: repository.delete
+    permission: deny
+    approval: explicit_human
+  - id: repository.history_rewrite
+    permission: deny
+    approval: explicit_human
+  - id: secret.read
+    permission: deny
+  - id: secret.write
+    permission: deny
+    approval: explicit_human
+  - id: network.external
+    permission: deny
+  - id: package.install
+    permission: require_review
+    scope: selected_repository
+  - id: production.deploy
+    permission: deny
+    approval: named_human
+  - id: database.migrate
+    permission: require_approval
+    scope: target_database
+  - id: database.destroy
+    permission: deny
+    approval: named_human
+  - id: process.run
+    permission: require_review
+    scope: task_declared_command
+
+stop_conditions:
+  - approval_missing
+  - approval_expired
+  - approval_out_of_scope
+  - secret_requested_or_exposed
+  - target_ambiguous
+  - rollback_missing
+  - permission_not_declared
+
+validation_rules:
+  no_rule_grants_human_approval_implicitly: true
+  deny_rules_cannot_be_overridden_by_adapter: true
+  project_policy_may_be_stricter_not_weaker: true

@@ -1,0 +1,52 @@
+schema_version: "1.0"
+
+gates:
+  - id: repository.validation
+    kind: validation
+    required: true
+    exit_criteria: "No syntax, reference, or ownership validation error"
+    evidence_kind: review
+    on_fail: stop
+  - id: test.relevant
+    kind: test
+    required: true
+    exit_criteria: "The smallest relevant test suite passes with no unreported failures"
+    evidence_kind: test
+    on_fail: stop
+  - id: build.relevant
+    kind: build
+    required: false
+    exit_criteria: "The declared project build command exits successfully"
+    evidence_kind: build
+    on_fail: stop
+  - id: lint.relevant
+    kind: lint
+    required: false
+    exit_criteria: "The declared project lint command exits successfully"
+    evidence_kind: lint
+    on_fail: stop
+  - id: security.dependency-and-source
+    kind: security
+    required: true
+    exit_criteria: "Applicable source/dependency checks complete with no unresolved blocking findings"
+    evidence_kind: security
+    on_fail: stop
+  - id: migration.preflight
+    kind: migration
+    required: false
+    exit_criteria: "Target, backup or forward-fix plan, reversible plan, and migration evidence are approved"
+    evidence_kind: migration
+    on_fail: stop
+  - id: deployment.verification
+    kind: deployment
+    required: false
+    exit_criteria: "Target verification and rollback evidence are recorded"
+    evidence_kind: deployment
+    on_fail: stop
+
+validation_rules:
+  pass_requires_matching_evidence: true
+  skipped_is_not_pass: true
+  blocked_is_not_pass: true
+  waived_requires_explicit_governance_record: true
+  required_gate_may_not_be_inferred_as_executed: true

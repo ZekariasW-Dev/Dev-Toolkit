@@ -1,0 +1,41 @@
+schema_version: "1.0"
+registry_type: agent
+
+entries: []
+
+capabilities:
+  - id: instructions
+    required: false
+  - id: skills
+    required: false
+  - id: workflows
+    required: false
+  - id: specialist_roles
+    required: false
+  - id: tool_permissions
+    required: true
+  - id: lifecycle_hooks
+    required: false
+  - id: context_sources
+    required: false
+  - id: quality_gates
+    required: true
+  - id: security_policy
+    required: true
+  - id: structured_outputs
+    required: false
+  - id: local_commands
+    required: false
+  - id: remote_services
+    required: false
+
+validation_rules:
+  entries_must_be_explicitly_registered: true
+  unknown_adapter_status_rejected: true
+  agent_specific_content_must_live_in_adapter_directory: true
+  supported_states:
+    - native
+    - projected
+    - manual
+    - unsupported
+    - unverified

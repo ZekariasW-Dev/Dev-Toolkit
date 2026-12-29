@@ -1,0 +1,84 @@
+schema_version: "1.0"
+registry_type: stack
+
+entries:
+  - id: language.javascript-typescript
+    category: language
+    markers:
+      - "package.json"
+      - "*.js"
+      - "*.jsx"
+      - "*.ts"
+      - "*.tsx"
+    evidence_class: observed
+    status: detection_hint
+  - id: language.python
+    category: language
+    markers:
+      - "pyproject.toml"
+      - "requirements*.txt"
+      - "*.py"
+    evidence_class: observed
+    status: detection_hint
+  - id: language.java
+    category: language
+    markers:
+      - "pom.xml"
+      - "build.gradle"
+      - "build.gradle.kts"
+      - "*.java"
+    evidence_class: observed
+    status: detection_hint
+  - id: package-manager.javascript
+    category: package_manager
+    markers:
+      - "package-lock.json"
+      - "pnpm-lock.yaml"
+      - "yarn.lock"
+      - "bun.lock"
+      - "bun.lockb"
+    evidence_class: observed
+    status: detection_hint
+  - id: package-manager.python
+    category: package_manager
+    markers:
+      - "requirements*.txt"
+      - "poetry.lock"
+      - "pdm.lock"
+      - "uv.lock"
+    evidence_class: observed
+    status: detection_hint
+  - id: database.relational-generic
+    category: database
+    markers:
+      - "*.sql"
+      - "DATABASE_URL"
+      - "database/**"
+    evidence_class: inferred
+    status: detection_hint
+  - id: test.generic
+    category: test_system
+    markers:
+      - "test/**"
+      - "tests/**"
+      - "*test*"
+      - "*spec*"
+    evidence_class: inferred
+    status: detection_hint
+  - id: deployment.generic
+    category: deployment_system
+    markers:
+      - ".github/workflows/**"
+      - "Dockerfile*"
+      - "docker-compose*.yml"
+      - "compose*.yaml"
+      - "k8s/**"
+      - "helm/**"
+    evidence_class: inferred
+    status: detection_hint
+
+validation_rules:
+  markers_are_hints_not_requirements: true
+  no_marker_may_select_a_stack_without_owner_confirmation: true
+  findings_require_source_and_evidence_class: true
+  credentials_must_not_be_read_into_memory: true

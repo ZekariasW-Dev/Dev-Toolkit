@@ -1,0 +1,48 @@
+schema_version: "1.0"
+
+toolkit:
+  id: dev-toolkit-v10
+  version: "0.2.0"
+  status: core-phase
+  agent_independent: true
+  stack_independent: true
+
+references:
+  core:
+    operating_principles: ".devkit/core/operating-principles.md"
+    execution_engine: ".devkit/core/execution-engine.md"
+    project_detection: ".devkit/core/project-detection.md"
+    context_management: ".devkit/core/context-management.md"
+    task_management: ".devkit/core/task-management.md"
+    approval_governance: ".devkit/core/approval-governance.md"
+    evidence_management: ".devkit/core/evidence-management.md"
+    schemas: ".devkit/core/.schemas.md"
+  config:
+    agent_registry: ".devkit/config/agent-registry.yaml"
+    stack_registry: ".devkit/config/stack-registry.yaml"
+    permissions: ".devkit/config/permissions.yaml"
+    quality_gates: ".devkit/config/quality-gates.yaml"
+  memory:
+    project_context: ".devkit/memory/project-context.md"
+    decisions: ".devkit/memory/decisions.md"
+  phase_1:
+    master_architecture: "docs/MASTER-ARCHITECTURE.md"
+    implementation_roadmap: "docs/IMPLEMENTATION-ROADMAP.md"
+    adapter_compatibility: "docs/ADAPTER-COMPATIBILITY.md"
+    installer_design: "docs/INSTALLER-DESIGN.md"
+
+execution:
+  default_mode: sequential
+  parallel_enabled: true
+  stop_on:
+    - missing_approval
+    - conflicting_context
+    - failed_required_gate
+    - secret_exposure
+    - unsafe_repository_state
+
+validation:
+  required_references_exist: true
+  yaml_syntax_required: true
+  unknown_registry_status_rejected: true
+  secrets_in_config_rejected: true
