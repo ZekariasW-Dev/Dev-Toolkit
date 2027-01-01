@@ -1,10 +1,9 @@
-# Dev Toolkit V10
-
-Dev Toolkit V10 is a reusable, agent-independent engineering operating system for software projects. It combines core lifecycle policy, specialist roles, reusable skills, engineering workflows, an adapter projection for GitHub Copilot, and a local TypeScript/Node.js installer.
-
-It is designed to solve inconsistent repository inspection, duplicated engineering instructions, unsafe high-risk actions, stack-specific assumptions, weak evidence, and unstructured implementation/release processes.
-
-## Architecture
+﻿# **Dev Toolkit V10**
+**Created by Zekarias W**
+Fullstack Developer | AI Engineer
+A reusable AI-powered Software Engineering Operating System.
+GitHub: [ZekariasW-Dev](https://github.com/ZekariasW-Dev)
+---## Architecture
 
 The universal core lives under `.devkit/core/` and `.devkit/config/`. It is not coupled to GitHub Copilot or to a single programming stack. AI-agent adapters live outside the core; the GitHub Copilot adapter is the only implemented adapter.
 
@@ -90,3 +89,10 @@ Repository writes remain reviewable and reversible. Production deployment, destr
 - No license chosen until the owner decides
 
 See [compatibility matrix](docs/release/COMPATIBILITY-MATRIX.md), [troubleshooting](docs/release/TROUBLESHOOTING.md), [security policy](SECURITY.md), and [contributing](CONTRIBUTING.md).
+
+---
+# Dev Toolkit V10
+**Created by Zekarias W**
+Fullstack Developer | AI Engineer
+A reusable AI-powered Software Engineering Operating System.
+GitHub: [ZekariasW-Dev](https://github.com/ZekariasW-Dev)
