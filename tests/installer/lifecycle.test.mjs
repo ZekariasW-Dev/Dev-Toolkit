@@ -99,10 +99,10 @@ test("update backs up shipped files and preserves locally modified instructions"
   await writeFile(copilotFile, customization);
   const toolkitConfig = path.join(source, ".devkit", "config", "toolkit.yaml");
   const sourceConfig = await readFile(toolkitConfig, "utf8");
-  await writeFile(toolkitConfig, sourceConfig.replace('version: "0.2.0"', 'version: "0.3.0"'));
+  await writeFile(toolkitConfig, sourceConfig.replace('version: "0.2.0-alpha.1"', 'version: "0.3.0"'));
 
   const result = await update({ target, source });
-  assert.equal(result.currentVersion, "0.2.0");
+  assert.equal(result.currentVersion, "0.2.0-alpha.1");
   assert.equal(result.toolkitVersion, "0.3.0");
   assert.ok(result.conflicts.some((conflict) => conflict.path === ".github/copilot-instructions.md"));
   assert.equal(await readFile(copilotFile, "utf8"), customization);
@@ -252,8 +252,8 @@ test("manifest validator rejects traversal and non-canonical paths", () => {
   const valid = {
     schema_version: "1.0",
     toolkit_id: "dev-toolkit-v10",
-    toolkit_version: "0.2.0",
-    installer_version: "0.2.0",
+    toolkit_version: "0.2.0-alpha.1",
+    installer_version: "0.2.0-alpha.1",
     adapter: "github-copilot",
     installed_at: new Date().toISOString(),
     files: {

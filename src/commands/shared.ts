@@ -30,10 +30,22 @@ export function printResult(result: LifecycleResult, json: boolean): void {
     process.stdout.write(`Backups: ${result.backupDirectory}\n`);
   }
   if (result.stack.length > 0) {
-    process.stdout.write(`Detected stack: ${result.stack.map((item) => `${item.name} [${item.category}]`).join(", ")}\n`);
-  } else {
-    process.stdout.write("Detected stack: no recognized markers (no technology assumed)\n");
+  process.stdout.write("Detected stack:\n");
+
+  for (const item of result.stack) {
+    const versionDetails = item.version
+      ? ` | Version: ${item.version} (${item.versionKind ?? "unknown"}; source: ${item.versionSource ?? "unknown"})`
+      : "";
+
+    process.stdout.write(
+      `- ${item.name} [${item.category}]${versionDetails}\n`
+    );
   }
+} else {
+  process.stdout.write(
+    "Detected stack: no recognized markers (no technology assumed)\n"
+  );
+}
 }
 
 export async function approveInterruptedRecovery(error: unknown, yes: boolean): Promise<boolean> {

@@ -140,6 +140,61 @@ entries:
     markers: ["package.json:react-native"]
     evidence_class: observed
     status: detection_hint
+  - id: framework.react-native-cli
+    category: framework
+    markers: ["package.json:react-native", "android/", "ios/"]
+    evidence_class: observed
+    status: detection_hint
+  - id: framework.expo
+    category: framework
+    markers: ["package.json:expo", "app.json:expo", "app.config.json:expo", "app.config.js", "app.config.ts"]
+    evidence_class: observed
+    status: detection_hint
+  - id: framework.ai-provider-sdk
+    category: framework
+    markers:
+      - "package.json:openai"
+      - "package.json:@anthropic-ai/sdk"
+      - "package.json:@google/genai"
+      - "requirements*.txt:openai"
+      - "requirements*.txt:anthropic"
+      - "requirements*.txt:google-genai"
+    evidence_class: observed
+    status: detection_hint
+  - id: framework.rag-orchestration
+    category: framework
+    markers:
+      - "package.json:langchain"
+      - "package.json:@langchain/core"
+      - "package.json:llamaindex"
+      - "pyproject.toml:langchain"
+      - "pyproject.toml:llama-index"
+    evidence_class: observed
+    status: detection_hint
+  - id: framework.vector-search
+    category: framework
+    markers:
+      - "package.json:@qdrant/js-client-rest"
+      - "package.json:@pinecone-database/pinecone"
+      - "package.json:weaviate-ts-client"
+      - "package.json:chromadb"
+      - "requirements*.txt:qdrant-client"
+      - "requirements*.txt:pinecone"
+      - "requirements*.txt:weaviate-client"
+      - "requirements*.txt:chromadb"
+      - "requirements*.txt:pgvector"
+    evidence_class: observed
+    status: detection_hint
+  - id: framework.mcp
+    category: framework
+    markers:
+      - "mcp.json"
+      - ".mcp.json"
+      - "package.json:@modelcontextprotocol/sdk"
+      - "package.json:@modelcontextprotocol/server"
+      - "requirements*.txt:mcp"
+    evidence_class: observed
+    status: detection_hint
   - id: framework.flutter
     category: framework
     markers: ["pubspec.yaml:flutter"]

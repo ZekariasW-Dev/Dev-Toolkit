@@ -32,6 +32,8 @@ Supported categories:
 - `deployment_system`
 - `container_system`
 - `workflow_system`
+- `ai_hint`
+- `vector_hint`
 
 ## Evidence order
 

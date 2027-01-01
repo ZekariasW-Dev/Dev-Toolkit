@@ -26,6 +26,10 @@ Every skill declares purpose, triggers, context, inputs/outputs, steps, tools, a
 | Authentication and authorization | [authentication-authorization.md](./authentication-authorization.md) |
 | Payment integration | [payment-integration.md](./payment-integration.md) |
 | AI feature development | [ai-feature-development.md](./ai-feature-development.md) |
+| AI RAG engineering | [ai-rag-engineering.md](./ai-rag-engineering.md) |
+| AI agents and MCP | [ai-agent-mcp.md](./ai-agent-mcp.md) |
+| AI evaluation | [ai-evaluation.md](./ai-evaluation.md) |
+| AI model adaptation | [ai-model-adaptation.md](./ai-model-adaptation.md) |
 | Security threat modeling | [security-threat-modeling.md](./security-threat-modeling.md) |
 | Automated testing | [automated-testing.md](./automated-testing.md) |
 | Debugging and repair | [debugging-repair.md](./debugging-repair.md) |

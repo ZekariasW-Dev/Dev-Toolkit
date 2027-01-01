@@ -63,7 +63,7 @@ class CopilotAdapterTests(unittest.TestCase):
 
     def test_skill_names_match_directories_and_targets_exist(self):
         skill_dirs = sorted((GITHUB / "skills").iterdir())
-        self.assertEqual(6, len(skill_dirs))
+        self.assertEqual(7, len(skill_dirs))
         for directory in skill_dirs:
             path = directory / "SKILL.md"
             with self.subTest(path=path.relative_to(ROOT)):

@@ -10,6 +10,7 @@ Design AI-enabled behavior with measurable usefulness, bounded authority, privac
 - Assess data provenance, retention, prompt/context boundaries, and evaluation sets.
 - Separate deterministic logic from probabilistic outputs.
 - Add observability and human review for consequential output.
+- Compose RAG, agent/MCP, evaluation, and model-adaptation skills only when project evidence activates them.
 
 ## Required input
 

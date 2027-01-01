@@ -14,11 +14,11 @@ Requirements/acceptance, repository state, project profile, affected modules and
 
 ## Required specialist roles
 
-[Orchestrator](../agents/orchestrator.md), [Product Manager](../agents/product-manager.md) or [Business Analyst](../agents/business-analyst.md) as needed, relevant [Software Architect](../agents/software-architect.md), domain engineer(s), [Security Engineer](../agents/security-engineer.md), [QA Automation Engineer](../agents/qa-automation-engineer.md), and [Code Reviewer](../agents/code-reviewer.md).
+[Orchestrator](../agents/orchestrator.md), [Product Manager](../agents/product-manager.md) or [Business Analyst](../agents/business-analyst.md) as needed, relevant [Software Architect](../agents/software-architect.md), [AI Engineer](../agents/ai-engineer.md) when AI evidence is owner-confirmed, domain engineer(s), [Security Engineer](../agents/security-engineer.md), [QA Automation Engineer](../agents/qa-automation-engineer.md), and [Code Reviewer](../agents/code-reviewer.md).
 
 ## Required skills
 
-[Requirements engineering](../skills/requirements-engineering.md), [Specification writing](../skills/specification-writing.md) when behavior/spec changes, [Project discovery](../skills/project-discovery.md), relevant architecture/API/database/UI/backend/frontend/mobile/AI skills, [Automated testing](../skills/automated-testing.md), [Security threat modeling](../skills/security-threat-modeling.md), and [Code review](../skills/code-review.md), as applicable.
+[Requirements engineering](../skills/requirements-engineering.md), [Specification writing](../skills/specification-writing.md) when behavior/spec changes, [Project discovery](../skills/project-discovery.md), relevant architecture/API/database/UI/backend/frontend/mobile/AI skills, [AI RAG Engineering](../skills/ai-rag-engineering.md), [AI Agents and MCP](../skills/ai-agent-mcp.md), [AI Evaluation](../skills/ai-evaluation.md), or [AI Model Adaptation](../skills/ai-model-adaptation.md) only for owner-confirmed AI scope, [Automated testing](../skills/automated-testing.md), [Security threat modeling](../skills/security-threat-modeling.md), and [Code review](../skills/code-review.md), as applicable.
 
 ## Step-by-step execution
 
@@ -46,6 +46,7 @@ Product owner approves changed acceptance/scope; data/security/architecture owne
 ## Quality gates
 
 Apply `repository.validation`, `test.relevant`, applicable `build.relevant`, `lint.relevant`, and `security.dependency-and-source` from [quality-gates.yaml](../config/quality-gates.yaml). Add `migration.preflight` when data changes. Failed required gates block completion.
+For confirmed AI scope, add applicable `ai.evaluation`, `ai.security-and-privacy`, `ai.latency-cost`, and `ai.fallback-observability` gates. AI dependency or provider hints alone do not activate these gates.
 
 ## Validation commands
 

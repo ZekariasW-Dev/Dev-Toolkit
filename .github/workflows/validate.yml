@@ -1,0 +1,102 @@
+name: Dev Toolkit V10 validation
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v10-validation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  installer:
+    name: Installer (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "20"
+      - run: npm ci --ignore-scripts
+      - run: npm test
+
+  quality:
+    name: Configuration, references, and automated tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - run: npm ci --ignore-scripts
+      - run: python -m pip install --disable-pip-version-check --requirement requirements-test.txt
+      - run: python scripts/validate.py --run-tests --output-dir artifacts/quality
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: v10-quality-report
+          path: artifacts/quality/
+          if-no-files-found: warn
+          retention-days: 14
+
+  security:
+    name: Secret, permissions, source, and dependency checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - run: npm ci --ignore-scripts
+      - run: python -m pip install --disable-pip-version-check --requirement requirements-test.txt
+      - run: python scripts/validate.py --audit --require-dynamic-checks --output-dir artifacts/security
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: v10-security-report
+          path: artifacts/security/
+          if-no-files-found: warn
+          retention-days: 14
+
+  release-readiness:
+    name: Release readiness assessment (no publishing)
+    if: needs.installer.result == 'success' && needs.quality.result == 'success' && needs.security.result == 'success'
+    needs: [installer, quality, security]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check --requirement requirements-test.txt
+      - run: python scripts/validate.py --cross-os-matrix-passed --output-dir artifacts/release-readiness
+      - run: echo "Assessment only. This workflow does not publish packages or deploy to production."
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v10-release-readiness
+          path: artifacts/release-readiness/
+          if-no-files-found: error
+          retention-days: 14

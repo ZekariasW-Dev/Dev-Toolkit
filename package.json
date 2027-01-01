@@ -1,6 +1,6 @@
 {
   "name": "dev-toolkit-v10",
-  "version": "0.2.0",
+  "version": "0.2.0-alpha.1",
   "description": "Cross-platform CLI for safely installing and managing Dev Toolkit V10",
   "private": true,
   "license": "UNLICENSED",
@@ -27,10 +27,12 @@
     "prepack": "npm run build"
   },
   "dependencies": {
+    "@designcodeio/threeui": "^1.2.0",
     "js-yaml": "^4.1.0"
   },
   "devDependencies": {
     "@types/node": "^22.15.30",
+    "shadcn": "^4.24.1",
     "typescript": "^5.8.3"
   }
 }

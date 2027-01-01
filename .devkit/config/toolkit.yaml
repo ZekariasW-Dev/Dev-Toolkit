@@ -2,8 +2,8 @@ schema_version: "1.0"
 
 toolkit:
   id: dev-toolkit-v10
-  version: "0.2.0"
-  status: phase-6-complete
+  version: "0.2.0-alpha.1"
+  status: phase-7-validation-implemented
   agent_independent: true
   stack_independent: true
 

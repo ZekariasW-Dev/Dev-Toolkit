@@ -65,7 +65,7 @@ agents:
   - id: agent.ai-engineer
     path: ".devkit/agents/ai-engineer.md"
     version: "1.0.0"
-    dependencies: [skill.ai-feature-development]
+    dependencies: [skill.ai-feature-development, skill.ai-rag-engineering, skill.ai-agent-mcp, skill.ai-evaluation, skill.ai-model-adaptation]
     capabilities: [specialist_roles, skills, security_policy, quality_gates]
     risk: high
   - id: agent.security-engineer
@@ -202,6 +202,30 @@ skills:
     dependencies: [skill.requirements-engineering, skill.security-threat-modeling]
     capabilities: [skills, security_policy, quality_gates, tool_permissions]
     risk: high
+  - id: skill.ai-rag-engineering
+    path: ".devkit/skills/ai-rag-engineering.md"
+    version: "1.0.0"
+    dependencies: [skill.ai-feature-development, skill.database-modeling, skill.api-design]
+    capabilities: [skills, security_policy, quality_gates, tool_permissions]
+    risk: high
+  - id: skill.ai-agent-mcp
+    path: ".devkit/skills/ai-agent-mcp.md"
+    version: "1.0.0"
+    dependencies: [skill.ai-feature-development, skill.api-design, skill.security-threat-modeling]
+    capabilities: [skills, security_policy, quality_gates, tool_permissions]
+    risk: high
+  - id: skill.ai-evaluation
+    path: ".devkit/skills/ai-evaluation.md"
+    version: "1.0.0"
+    dependencies: [skill.ai-feature-development, skill.automated-testing]
+    capabilities: [skills, quality_gates, security_policy]
+    risk: high
+  - id: skill.ai-model-adaptation
+    path: ".devkit/skills/ai-model-adaptation.md"
+    version: "1.0.0"
+    dependencies: [skill.ai-evaluation, skill.security-threat-modeling]
+    capabilities: [skills, quality_gates, security_policy, tool_permissions]
+    risk: critical
   - id: skill.security-threat-modeling
     path: ".devkit/skills/security-threat-modeling.md"
     version: "1.0.0"

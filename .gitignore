@@ -4,3 +4,11 @@ dist-tests/
 *.tgz
 __pycache__/
 *.py[cod]
+**/bin/
+**/obj/
+.venv/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

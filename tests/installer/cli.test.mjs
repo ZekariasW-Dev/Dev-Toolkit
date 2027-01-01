@@ -46,7 +46,7 @@ test("built CLI installs, updates, diagnoses, and uninstalls a temporary project
 
   const configPath = path.join(source, ".devkit", "config", "toolkit.yaml");
   const config = await readFile(configPath, "utf8");
-  await writeFile(configPath, config.replace('version: "0.2.0"', 'version: "0.3.0"'));
+  await writeFile(configPath, config.replace('version: "0.2.0-alpha.1"', 'version: "0.3.0"'));
   const updateResult = run(["update", "--target", target, "--source", source, "--yes"]);
   assert.equal(updateResult.status, 0, updateResult.stderr || updateResult.stdout);
   assert.match(updateResult.stdout, /Source version: 0\.3\.0/);
@@ -60,4 +60,38 @@ test("built CLI installs, updates, diagnoses, and uninstalls a temporary project
   await assert.rejects(access(path.join(target, MANIFEST_PATH)));
   await assert.rejects(access(path.join(target, ".github", "copilot-instructions.md")));
   await access(path.join(target, ".devkit", "installer-backups"));
+});
+test("CLI displays detected stack version provenance in text and JSON output", () => {
+  const target = path.resolve("tests/fixtures/e2e/expo-app");
+  const textResult = run(["doctor", "--target", target]);
+  assert.equal(textResult.status, 2, textResult.stderr || textResult.stdout);
+  assert.match(
+    textResult.stdout,
+    /Expo \[framework\] \| Version: ~53\.0\.0 \(declared; source: package\.json\)/
+  );
+  const jsonResult = run(["doctor", "--target", target, "--json"]);
+  assert.equal(jsonResult.status, 2, jsonResult.stderr || jsonResult.stdout);
+  const result = JSON.parse(jsonResult.stdout);
+  const expo = result.stack.find((item) => item.name === "Expo");
+  assert.ok(expo, "Expo should be detected");
+  assert.equal(expo.version, "~53.0.0");
+  assert.equal(expo.versionKind, "declared");
+  assert.equal(expo.versionSource, "package.json");
+});
+test("CLI displays detected stack version provenance in text and JSON output", () => {
+  const target = path.resolve("tests/fixtures/e2e/expo-app");
+  const textResult = run(["doctor", "--target", target]);
+  assert.equal(textResult.status, 2, textResult.stderr || textResult.stdout);
+  assert.match(
+    textResult.stdout,
+    /Expo \[framework\] \| Version: ~53\.0\.0 \(declared; source: package\.json\)/
+  );
+  const jsonResult = run(["doctor", "--target", target, "--json"]);
+  assert.equal(jsonResult.status, 2, jsonResult.stderr || jsonResult.stdout);
+  const result = JSON.parse(jsonResult.stdout);
+  const expo = result.stack.find((item) => item.name === "Expo");
+  assert.ok(expo, "Expo should be detected");
+  assert.equal(expo.version, "~53.0.0");
+  assert.equal(expo.versionKind, "declared");
+  assert.equal(expo.versionSource, "package.json");
 });

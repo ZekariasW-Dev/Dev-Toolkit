@@ -27,7 +27,7 @@ class SkillDefinitionTests(unittest.TestCase):
     def test_all_registered_skills_have_complete_definitions(self):
         registry = yaml.safe_load(REGISTRY.read_text(encoding="utf-8"))
         skills = registry["skills"]
-        self.assertEqual(23, len(skills))
+        self.assertEqual(27, len(skills))
         ids = [skill["id"] for skill in skills]
         self.assertEqual(len(ids), len(set(ids)))
         for skill in skills:
@@ -72,7 +72,7 @@ class SkillDefinitionTests(unittest.TestCase):
 
     def test_skill_links_resolve_and_definitions_are_nonempty(self):
         definitions = [path for path in SKILL_DIR.glob("*.md") if path.name != "README.md"]
-        self.assertEqual(23, len(definitions))
+        self.assertEqual(27, len(definitions))
         for path in definitions:
             self.assertGreater(path.stat().st_size, 0, path.name)
             self.assertIn("../core/", path.read_text(encoding="utf-8"), path.name)

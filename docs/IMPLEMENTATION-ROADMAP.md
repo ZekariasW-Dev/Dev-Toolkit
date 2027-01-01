@@ -2,7 +2,7 @@
 
 ## Status
 
-This is the approval-gated roadmap. Phases 1–6 are implemented and repository-validated. The Copilot adapter's runtime compatibility remains unverified; the Phase 6 installer has only been executed/tested on Windows and is not production-certified. Phase 7 must wait for human approval.
+This is the approval-gated roadmap. Phases 1–6 are implemented. The Phase 7 validation framework is implemented and its local checks pass, but npm advisory access, Copilot runtime integration, and remote cross-OS workflow evidence remain unverified. Phase 7 does not certify release readiness; the release-readiness result is **NOT_READY**.
 
 ## Delivery principles
 
@@ -85,16 +85,31 @@ This is the approval-gated roadmap. Phases 1–6 are implemented and repository-
 
 **Result:** `npm test` passes the installer build and 18 isolated Node.js tests, including built CLI install/update/doctor/uninstall against temporary projects. The existing Python suite passes 27 tests. `npm pack --dry-run --json` succeeds and lists 149 package entries. No production-readiness or cross-OS certification claim is made. Package installation was completed from locally cached dependencies after the configured npm registry returned HTTP 403 for one optional type package; no additional runtime dependency was added for that type.
 
-### Phase 7 — Minimum reusable toolkit release
+### Phase 7 — Automated testing, security, and quality validation (implemented; evidence gaps remain)
 
 **Deliverables:**
-- A small set of validated, stack-neutral lifecycle workflows and modules.
-- Project-profile onboarding and commands/checks supplied by the target repository.
-- Security governance and quality-gate defaults, release packaging, and upgrade guidance.
+- Static structural, strict YAML/schema, catalog, workflow, Copilot adapter, reference, version, security-indicator, fixture, and CI validation.
+- Isolated installer stack fixtures for Next.js/NestJS/PostgreSQL, React/Node/MongoDB, Django/PostgreSQL, Spring Boot, ASP.NET, and Laravel; only the currently implemented Copilot adapter is installed by these tests.
+- Machine-readable JSON and human-readable Markdown validation reports, with explicit PASS/FAIL/WARNING/NOT TESTED states and redacted secret-pattern evidence.
+- Pinned-action GitHub Actions validation jobs for Windows/macOS/Linux installer testing, quality checks, dependency audit, and a non-publishing release-readiness assessment.
 
-**Exit gate:** clean install/update/removal and project validation pass; maintainers can trace behavior to a contract and owner.
+**Local evidence (2026-12-29):** `npm test` passed (19 tests, including the build); `python -m unittest discover -s tests -v` passed (34 tests); `python -m py_compile scripts\\validate.py scripts\\validation_engine.py tests\\validation\\test_validation.py` passed; `python scripts\\validate.py --run-tests --audit --require-dynamic-checks` reported 21 PASS, 0 FAIL, 1 WARNING, and 3 NOT TESTED, exiting 2 because the configured npm advisory endpoint returned HTTP 403. The report is `docs/validation/phase-7.json` with `docs/validation/phase-7-summary.md`.
 
-### Phase 8 — Additional adapters
+**Open evidence and limits:** the Copilot runtime was not integration-tested; the GitHub Actions workflow has not run, so macOS/Linux results are unverified; synthetic stack fixtures validate metadata detection and Copilot installation, not complete application builds; the local npm advisory query could not establish dependency exposure. Secret scanning is pattern-based and does not cover history or binaries. No release-ready claim is made.
+
+**Exit gate:** framework and fixtures exist; local tests pass; the machine-readable report honestly represents unresolved evidence; maintainers review the risks and authorize the next phase. Met for implementation and local validation only, not for release certification.
+
+### Phase 8 — GitHub repository and professional release engineering (implemented; publication blocked)
+
+**Deliverables:**
+- Professional repository documentation, quick start, contribution/security/license guidance, changelog, and release-version metadata.
+- Release, compatibility, troubleshooting, installation, package, checklist, and readiness reports.
+- `test.yml`, `build.yml`, and non-publishing `release.yml` GitHub Actions workflows alongside validation CI.
+- Explicit package/license/publication blockers and conservative support classifications.
+
+**Exit gate:** repository presentation and package/release preparation are complete; hosted CI, dependency audit, Copilot runtime integration, license decision, package-name availability, and named publication approval remain.
+
+### Phase 9 — Additional adapters
 
 **Candidates:** Claude Code, Kiro, Codex, Cursor, Windsurf, Roo Code, Cline, and OpenCode.
 
@@ -102,7 +117,7 @@ Add one adapter at a time after a product-specific capability and version review
 
 **Exit gate per adapter:** documented supported versions and capabilities, fixtures, compatibility limitations, and maintained validation process.
 
-### Phase 9 — Operational maturity
+### Phase 10 — Operational maturity
 
 **Potential deliverables:** signed/reproducible releases, controlled remote module registry, migration tooling, deprecation policy, release automation, support matrix automation, and opt-in integrations.
 
@@ -141,13 +156,16 @@ No workstream should require a named programming stack in consuming projects. Th
 - **Scope growth:** module catalog breadth and future adapters must not delay a safe working vertical slice.
 - **Maintenance load:** every claimed adapter/version combination implies ongoing compatibility testing.
 
-## Phase 6 completion and Phase 7 approval
+## Phase 8 release preparation and publication approval
 
-- [ ] Review and approve the Phase 5 Copilot adapter scope, documentation, limitations, and validation results.
-- [ ] Review the installer conflict, backup, rollback, and retained-backup behavior.
-- [ ] Confirm Node.js minimum, supported operating systems, package distribution, and signing/provenance approach.
-- [ ] Run installer tests on supported macOS and Linux versions before claiming cross-platform certification.
-- [ ] Provide V1–V10 materials or confirm legacy concepts remain deferred pending provenance.
-- [ ] Authorize Phase 7 minimum reusable toolkit release scope.
+- [x] Inspect actual repository phases and validation evidence.
+- [x] Add professional repository documentation, release/version metadata, compatibility/release reports, and non-publishing workflows.
+- [x] Pass local installer/build (19 tests), Python contract/validator (34 tests), static validation, and package build inspection.
+- [ ] Obtain the owner license decision.
+- [ ] Obtain successful dependency advisory evidence.
+- [ ] Run the GitHub Actions Windows/macOS/Linux matrix.
+- [ ] Validate Copilot runtime discovery and behavior.
+- [ ] Confirm package name/organization availability and named publication authority.
+- [ ] Review the NOT_READY release reports and approve any Phase 9 work.
 
-Until approval is given, implementation work remains stopped after the Phase 6 exit gate.
+Until approval is given, implementation work remains stopped after the Phase 8 release-preparation scope. No commit, push, tag, npm publication, GitHub release, or deployment was performed.

@@ -14,7 +14,7 @@ import { applyTransaction, recoverInterruptedTransaction } from "./transaction";
 import { detectStack, type StackDetection, type StackFinding } from "./stack-detector";
 import type { AdapterId, Conflict, FileChange, InstallationManifest, OperationResult, SourceFile } from "./types";
 
-const INSTALLER_VERSION = "0.2.0";
+const INSTALLER_VERSION = "0.2.0-alpha.1";
 
 export interface CommandOptions {
   target?: string;

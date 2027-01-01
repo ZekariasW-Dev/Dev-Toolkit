@@ -44,6 +44,7 @@ Obtain approval before accessing production data, running destructive/integratio
 ## Quality gates
 
 Apply `test.relevant` and `repository.validation`; include `build.relevant`, `lint.relevant`, and `security.dependency-and-source` when configured and applicable. Skips/blocks are not passes.
+For owner-confirmed AI scope, add applicable `ai.evaluation`, `ai.security-and-privacy`, `ai.latency-cost`, and `ai.fallback-observability` gates. Detection hints alone are not owner confirmation.
 
 ## Validation commands
 

@@ -1,0 +1,14 @@
+{
+  "name": "sample-fullstack",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "apps/api"
+  ],
+  "dependencies": {
+    "next": "15.1.0",
+    "react": "19.0.0",
+    "@nestjs/core": "10.4.0",
+    "pg": "8.13.0"
+  }
+}

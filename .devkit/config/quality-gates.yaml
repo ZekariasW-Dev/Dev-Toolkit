@@ -43,6 +43,30 @@ gates:
     exit_criteria: "Target verification and rollback evidence are recorded"
     evidence_kind: deployment
     on_fail: stop
+  - id: ai.evaluation
+    kind: test
+    required: false
+    exit_criteria: "Owner-approved AI evaluation set, thresholds, groundedness checks, and result evidence pass"
+    evidence_kind: test
+    on_fail: stop
+  - id: ai.security-and-privacy
+    kind: security
+    required: false
+    exit_criteria: "Prompt injection, privacy, authorization, secret, and tool-overreach checks complete with no blocking finding"
+    evidence_kind: security
+    on_fail: stop
+  - id: ai.latency-cost
+    kind: test
+    required: false
+    exit_criteria: "Latency, token, request, and infrastructure limits meet approved budgets"
+    evidence_kind: test
+    on_fail: stop
+  - id: ai.fallback-observability
+    kind: validation
+    required: false
+    exit_criteria: "Fallback behavior, trace coverage, alerts, and provider/model degradation checks are evidenced"
+    evidence_kind: review
+    on_fail: stop
 
 validation_rules:
   pass_requires_matching_evidence: true

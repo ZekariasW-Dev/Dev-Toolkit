@@ -1,0 +1,246 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2027-01-01T08:45:11.002792+00:00",
+  "repository": "Dev-Toolkit-V10",
+  "environment": {
+    "os": "Windows",
+    "python": "3.14.6",
+    "node": "24.19.0"
+  },
+  "summary": {
+    "status_counts": {
+      "FAIL": 0,
+      "NOT TESTED": 2,
+      "PASS": 19,
+      "WARNING": 1
+    },
+    "release_readiness": "NOT_READY",
+    "release_blockers": [],
+    "unverified_areas": [
+      "V10-RUNTIME-001",
+      "V10-PLATFORM-001"
+    ]
+  },
+  "findings": [
+    {
+      "id": "V10-STRUCT-001",
+      "severity": "info",
+      "evidence": [
+        "All checks in this group passed."
+      ],
+      "affected_file": "repository structure",
+      "recommended_action": "No action required.",
+      "status": "PASS"
+    },
+    {
+      "id": "V10-EMPTY-001",
+      "severity": "info",
+      "evidence": [
+        "All checks in this group passed."
+      ],
+      "affected_file": "repository files",
+      "recommended_action": "No action required.",
+      "status": "PASS"
+    },
+    {
+      "id": "V10-YAML-001",
+      "severity": "info",
+      "evidence": [
+        "All checks in this group passed."
+      ],
+      "affected_file": "YAML files",
+      "recommended_action": "No action required.",
+      "status": "PASS"
+    },
+    {
+      "id": "V10-CONFIG-001",
+      "severity": "info",
+      "evidence": [
+        "All checks in this group passed."
+      ],
+      "affected_file": "V10 configuration",
+      "recommended_action": "No action required.",
+      "status": "PASS"
+    },
+    {
+      "id": "V10-SCHEMA-001",
+      "severity": "info",
+      "evidence": [
+        "All checks in this group passed."
+      ],
+      "affected_file": "V10 configuration schemas",
+      "recommended_action": "No action required.",
+      "status": "PASS"
+    },
+    {
+      "id": "V10-CONFIGREF-001",
+      "severity": "info",
+      "evidence": [
+        "All checks in this group passed."
+      ],
+      "affected_file": ".devkit/config/toolkit.yaml",
+      "recommended_action": "No action required.",
+      "status": "PASS"
+    },
+    {
+      "id": "V10-CATALOG-001",
+      "severity": "info",
+      "evidence": [
+        "All checks in this group passed."
+      ],
+      "affected_file": ".devkit/config/module-registry.yaml",
+      "recommended_action": "No action required.",
+      "status": "PASS"
+    },
+    {
+      "id": "V10-COPILOT-001",
+      "severity": "info",
+      "evidence": [
+        "All checks in this group passed."
+      ],
+      "affected_file": ".github",
+      "recommended_action": "No action required.",
+      "status": "PASS"
+    },
+    {
+      "id": "V10-WORKFLOW-001",
+      "severity": "info",
+      "evidence": [
+        "All checks in this group passed."
+      ],
+      "affected_file": ".devkit/workflows",
+      "recommended_action": "No action required.",
+      "status": "PASS"
+    },
+    {
+      "id": "V10-VERSION-001",
+      "severity": "info",
+      "evidence": [
+        "All checks in this group passed."
+      ],
+      "affected_file": "package and toolkit version declarations",
+      "recommended_action": "No action required.",
+      "status": "PASS"
+    },
+    {
+      "id": "V10-LINK-001",
+      "severity": "info",
+      "evidence": [
+        "All checks in this group passed."
+      ],
+      "affected_file": "Markdown references",
+      "recommended_action": "No action required.",
+      "status": "PASS"
+    },
+    {
+      "id": "V10-DUPLICATE-001",
+      "severity": "info",
+      "evidence": [
+        "All checks in this group passed."
+      ],
+      "affected_file": ".devkit/agents and .devkit/skills",
+      "recommended_action": "No action required.",
+      "status": "PASS"
+    },
+    {
+      "id": "V10-SECRET-001",
+      "severity": "info",
+      "evidence": [
+        "All checks in this group passed."
+      ],
+      "affected_file": "repository text files",
+      "recommended_action": "No action required.",
+      "status": "PASS"
+    },
+    {
+      "id": "V10-SECRETLIMIT-001",
+      "severity": "medium",
+      "evidence": [
+        "Pattern scanning is not a full secret detector and does not inspect repository history, generated output, or binary files."
+      ],
+      "affected_file": "scripts/validation_engine.py",
+      "recommended_action": "Use approved credential-scanning controls for release review and inspect findings without copying secret values.",
+      "status": "WARNING"
+    },
+    {
+      "id": "V10-PERMISSION-001",
+      "severity": "info",
+      "evidence": [
+        "All checks in this group passed."
+      ],
+      "affected_file": ".devkit/config/permissions.yaml",
+      "recommended_action": "No action required.",
+      "status": "PASS"
+    },
+    {
+      "id": "V10-SOURCESEC-001",
+      "severity": "info",
+      "evidence": [
+        "All checks in this group passed."
+      ],
+      "affected_file": "installer and build sources",
+      "recommended_action": "No action required.",
+      "status": "PASS"
+    },
+    {
+      "id": "V10-TRUST-001",
+      "severity": "info",
+      "evidence": [
+        "All checks in this group passed."
+      ],
+      "affected_file": "untrusted repository content and installer paths",
+      "recommended_action": "No action required.",
+      "status": "PASS"
+    },
+    {
+      "id": "V10-SUPPLY-001",
+      "severity": "info",
+      "evidence": [
+        "All checks in this group passed."
+      ],
+      "affected_file": "dependency manifests",
+      "recommended_action": "No action required.",
+      "status": "PASS"
+    },
+    {
+      "id": "V10-STACKFIX-001",
+      "severity": "info",
+      "evidence": [
+        "All checks in this group passed."
+      ],
+      "affected_file": "tests/fixtures/e2e",
+      "recommended_action": "No action required.",
+      "status": "PASS"
+    },
+    {
+      "id": "V10-CI-001",
+      "severity": "info",
+      "evidence": [
+        "All checks in this group passed."
+      ],
+      "affected_file": ".github/workflows",
+      "recommended_action": "No action required.",
+      "status": "PASS"
+    },
+    {
+      "id": "V10-RUNTIME-001",
+      "severity": "medium",
+      "evidence": [
+        "VS Code/Copilot runtime discovery and behavior have not been integration-tested; the adapter registry remains unverified."
+      ],
+      "affected_file": ".devkit/config/agent-registry.yaml",
+      "recommended_action": "Validate the adapter in a supported VS Code/Copilot runtime before making compatibility claims.",
+      "status": "NOT TESTED"
+    },
+    {
+      "id": "V10-PLATFORM-001",
+      "severity": "medium",
+      "evidence": [
+        "Local runtime is not evidence that installer lifecycle behavior passes on all supported operating systems."
+      ],
+      "affected_file": "tests/installer",
+      "recommended_action": "Retain successful Windows, macOS, and Linux matrix evidence before a cross-platform support claim.",
+      "status": "NOT TESTED"
+    }
+  ]
+}

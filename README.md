@@ -1,57 +1,92 @@
-# Dev Toolkit V10 Installer
+# Dev Toolkit V10
 
-The `devkit` CLI installs the reusable V10 core and the GitHub Copilot for VS Code adapter into a project. It uses local bundled or local-checkout content only; it does not call a paid AI API, execute scripts from the target project, or access the network at install time.
+Dev Toolkit V10 is a reusable, agent-independent engineering operating system for software projects. It combines core lifecycle policy, specialist roles, reusable skills, engineering workflows, an adapter projection for GitHub Copilot, and a local TypeScript/Node.js installer.
 
-## Requirements
+It is designed to solve inconsistent repository inspection, duplicated engineering instructions, unsafe high-risk actions, stack-specific assumptions, weak evidence, and unstructured implementation/release processes.
 
-- Node.js 20 or newer.
-- A project directory you are authorized to modify.
+## Architecture
 
-## Build and package locally
+The universal core lives under `.devkit/core/` and `.devkit/config/`. It is not coupled to GitHub Copilot or to a single programming stack. AI-agent adapters live outside the core; the GitHub Copilot adapter is the only implemented adapter.
+
+Core capabilities include:
+
+- Evidence-based project detection and context management
+- Task decomposition and integration ownership
+- Human approval and secret protection
+- Specialist logical roles and reusable skills
+- Lifecycle workflows for discovery, delivery, review, release, operations, and maintenance
+- Optional AI capability detection and canonical RAG, agent/MCP, evaluation, and model-adaptation procedures
+- Conflict-safe installer management
+- Static validation and machine-readable/human-readable reports
+
+## Support classification
+
+| Area | Classification | Evidence |
+|---|---|---|
+| Universal core and workflows | Implemented | Repository content and contract tests |
+| GitHub Copilot file adapter | Implemented, runtime unverified | Static format/reference checks; no VS Code runtime integration result |
+| Node.js 20+ installer | Implemented and locally tested on Windows | 19 local installer tests |
+| macOS/Linux installer | Implemented, not locally certified | Cross-OS CI is defined but no hosted run evidence is available |
+| Stack detection | Implemented with synthetic fixtures | Detection tests for six representative metadata layouts |
+| Claude, Kiro, Codex, Cursor, Windsurf, Roo, Cline, OpenCode | Planned | No implemented adapter |
+| Framework/application build certification | Not established | Synthetic fixtures do not build applications |
+
+Supported and tested stack detection means repository metadata was recognized and the Copilot adapter could be installed in disposable fixtures. It does not mean the framework application was built or production-compatible.
+
+## Local installation
+
+Prerequisites:
+
+- Node.js 20 or newer
+- npm
+- A project directory that may be modified
+
+Build from this checkout:
 
 ```text
 npm ci
+npm run build
+node dist/cli/index.js install --target <project-directory> --adapter github-copilot --dry-run
+```
+
+Remove `--dry-run` after reviewing conflicts. For mutating JSON mode, use `--yes`.
+
+This package is private and local-only. No global npm installation, registry publication, or `npx` availability is claimed. See [the quick start](QUICK-START.md) and [installation guide](docs/release/INSTALLATION-GUIDE.md).
+
+## Initialize a new project
+
+Use the canonical [new-project workflow](.devkit/workflows/new-project.md). Discovery, requirements, specification, architecture, domain/database/API/UI decisions, threat modeling, implementation, testing, security/performance review, and release planning must remain evidence-based. Only generate relevant artifacts.
+
+## Work with an existing project
+
+Use [existing-project workflow](.devkit/workflows/existing-project.md). Inspect repository state and actual conventions before implementation; detect the stack rather than forcing a technology.
+
+## Run workflows
+
+Select the relevant workflow under `.devkit/workflows/` and the referenced specialist roles and skills. In Copilot Agent Mode, use workspace instructions or a matching adapter skill. Custom agent selection is explicit and does not guarantee automatic delegation. Prompt files under `.github/prompts/` belong to VS Code Local mode and are not Agent Mode slash commands.
+
+## Test and validate
+
+```text
 npm test
-npm pack
+python -m pip install --requirement requirements-test.txt
+python -m unittest discover -s tests -v
+python scripts/validate.py --run-tests --audit
 ```
 
-`npm pack` creates a local tarball containing the compiled CLI and V10 assets. This repository's npm package is private and is not published by these commands.
+The static validator does not establish npm audit, Copilot runtime, or cross-platform certification unless the corresponding evidence is available.
 
-Install the local tarball globally if desired:
+## Security and approval
 
-```text
-npm install --global <path-to-dev-toolkit-v10-tarball>
-```
+Repository writes remain reviewable and reversible. Production deployment, destructive operations, broad data changes, and high-risk external actions require explicit human approval. The installer never executes target-project scripts, refuses unsafe paths, preserves unowned files, records backups, and uses a digest-checked recovery journal.
 
-Alternatively, run the compiled CLI directly with `node dist/cli/index.js`. The default content source is bundled in the package. `--source <directory>` selects a local Dev Toolkit V10 checkout for install/update; the source is read as files and never executed.
+## Limits
 
-## Commands
+- No remote adapter, registry, telemetry, or installer self-update
+- No automatic production publication/deployment
+- No Copilot runtime certification
+- No cross-OS release certification until hosted matrix evidence exists
+- No npm package availability claim
+- No license chosen until the owner decides
 
-```text
-devkit install [--target <directory>] [--adapter github-copilot] [--source <directory>] [--dry-run] [--yes] [--json]
-devkit update [--target <directory>] [--source <directory>] [--dry-run] [--yes] [--json]
-devkit doctor [--target <directory>] [--source <directory>] [--json]
-devkit uninstall [--target <directory>] [--dry-run] [--yes] [--json]
-```
-
-The target defaults to the current directory. The only implemented adapter is `github-copilot`; other adapter names fail explicitly. `install` and `update` detect stack markers read-only and report them without choosing a stack or running project commands.
-
-Changes prompt for confirmation in an interactive terminal. Non-interactive writes require `--yes`; use `--dry-run` to preview without creating the target or changing files. With `--json`, mutating commands require `--yes` or `--dry-run` to keep stdout machine-readable.
-
-## Ownership and conflict behavior
-
-- The installer records each created path, its owner, source digest, and installed digest in `.devkit/installer-manifest.json`.
-- Master-repository memory is not copied. The installer maps generic, stack-neutral project-context and decision templates into `.devkit/memory/` so the target project does not inherit the toolkit repository's private or stale project assumptions.
-- Existing unowned files, including `AGENTS.md` and Copilot instruction files, are never silently overwritten. A collision stops a fresh install before writes; manually merge or relocate the existing file and retry.
-- Update writes only unchanged installer-owned files. Modified, removed, or newly colliding files are reported and preserved.
-- Uninstall deletes only unchanged files listed as installer-created in the manifest. Modified files and unowned files remain.
-- Before replacement/removal, old bytes are stored under `.devkit/installer-backups/<transaction-id>/`. Backups are retained after uninstall for manual recovery; review and remove them only under your project's retention policy.
-- A transaction journal supports digest-checked rollback. The next install/update/uninstall attempts safe recovery; paths changed since interruption are preserved and reported. `doctor` reports an outstanding journal without mutating files.
-- The installer copies only Markdown and YAML content from its explicit allowlist, plus reusable memory seeds; it does not install arbitrary binaries, scripts, lockfiles, or target project content.
-- `doctor` validates manifest shape, managed-file presence/drift, V10 YAML configuration, internal Markdown references, Copilot adapter files, installed/source version, and recognizable stack markers. It does not execute project tests or scripts.
-
-Exit codes: `0` for a clean command, `1` for invalid input or operation errors, `2` for conflicts or diagnostic issues.
-
-## Platform limitations
-
-The implementation uses Node's cross-platform filesystem/path APIs and portable manifest paths. The current validation run is on Windows only; macOS and Linux runtime behavior has not been certified. Symlinked managed paths are rejected. Atomic replacement and permission behavior can differ by filesystem/OS; failures are surfaced and rollback is attempted, but filesystem-level crash guarantees are not universal. Remote sources, automatic merge of user instructions, non-Copilot adapters, telemetry, and installer self-update are not implemented.
+See [compatibility matrix](docs/release/COMPATIBILITY-MATRIX.md), [troubleshooting](docs/release/TROUBLESHOOTING.md), [security policy](SECURITY.md), and [contributing](CONTRIBUTING.md).
